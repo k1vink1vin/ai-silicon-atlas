@@ -18,7 +18,8 @@
     <a href="#compute">① 運算架構</a>
     <a href="#interconnect">② 系統互連</a>
     <a href="#vision">③ 三家願景 3D</a>
-    <a href="#glossary">④ 未來技術</a>
+    <a href="#agent">④ Agent 時代</a>
+    <a href="#glossary">⑤ 未來技術</a>
   </nav>
   <button class="theme-btn" id="themeBtn" aria-label="切換深淺色">◐</button>
 </header>
@@ -149,10 +150,52 @@
   </div>
 </section>
 
-<!-- ============ 4. GLOSSARY ============ -->
-<section id="glossary" class="block">
+<!-- ============ 4. AGENT ERA ============ -->
+<section id="agent" class="block">
   <div class="sec-head">
     <span class="sec-num">04</span>
+    <div>
+      <h2>Agent 時代：GPU 在想，CPU 在做，記憶體在記</h2>
+      <p>聊天機器人是「一個問題 → 一次 GPU 推論」。Agent 是一個<b>迴圈</b>：想 → 用工具 → 看結果 → 再想，一個任務可能跑上百輪、開好幾個子 agent。瓶頸不再只有 GPU 算力，還包括 <b>CPU、上下文記憶體、網路與安全隔離</b>。</p>
+    </div>
+  </div>
+
+  <h3 class="sub">一個 agent 迴圈，每一步用到什麼硬體 <small>自動播放 · 點步驟暫停</small></h3>
+  <div class="loop" id="agentLoop"></div>
+
+  <div class="agent-two">
+    <div>
+      <h3 class="sub">上下文記憶體的分層</h3>
+      <p class="note">Agent 的上下文（KV cache）越跑越長，HBM 放不下，就一層一層往下放。越往下容量越大、越便宜，但越慢。</p>
+      <div class="pyramid" id="memPyramid"></div>
+    </div>
+    <div>
+      <h3 class="sub">聊天機器人 vs. Agent</h3>
+      <div class="table-wrap">
+      <table class="cmp slim">
+        <thead><tr><th></th><th>聊天機器人</th><th>Agent</th></tr></thead>
+        <tbody>
+          <tr><th>工作型態</th><td>一問一答</td><td>多輪迴圈、子 agent 平行、執行數分鐘到數小時</td></tr>
+          <tr><th>主要瓶頸</th><td>GPU 算力 / HBM 頻寬</td><td>加上 CPU 工具執行、上下文容量、端到端延遲</td></tr>
+          <tr><th>CPU 角色</th><td>主控，比例很低</td><td>執行程式、瀏覽器、API、RL 環境——CPU:GPU 比例上升</td></tr>
+          <tr><th>記憶體</th><td>HBM 為主</td><td>HBM + CPU 記憶體 + CXL + 快閃，KV cache 跨回合重用</td></tr>
+          <tr><th>網路</th><td>GPU 之間</td><td>加上 GPU ↔ CPU ↔ 儲存 ↔ 外部 API 的東西向流量</td></tr>
+          <tr><th>安全</th><td>資料隔離</td><td>Agent 會「動手」：沙盒、機密運算、零信任網路都變必要</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub">除了 CPU，終極願景還需要什麼</h3>
+  <div class="needs" id="needsGrid"></div>
+  <p class="note">想看各家的 CPU / 記憶體怎麼擺？回到 <a href="#vision">③ 三家願景 3D</a>，切到「Agent 層」分頁。</p>
+</section>
+
+<!-- ============ 5. GLOSSARY ============ -->
+<section id="glossary" class="block">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
     <div>
       <h2>未來技術詞彙</h2>
       <p>上面 3D 拆解裡出現的關鍵字，一次講清楚：它解決什麼瓶頸、誰在做、大概何時。</p>

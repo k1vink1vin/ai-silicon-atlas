@@ -435,31 +435,122 @@ const ggSystem = {
         B(60, 90, 340, 10, 18, C.cool, '', '液冷管路')] },
   ] };
 
+/* ---------- AGENT LAYER (CPU + memory) ---------- */
+const tallRack = (x, y, w, d, n, c, label, tip, step = 9, th = 6) =>
+  Array.from({ length: n }, (_, i) => B(x, y, w, d, th, c, i === n - 1 ? label : '', tip, { z: 4 + i * step }));
+
+const nvAgent = {
+  title: 'NVIDIA：Agent 時代的 CPU 與上下文記憶體', gap: 115,
+  intro: 'Agent 不是只有 GPU 在「想」：每一步都要 CPU 去執行工具、跑程式沙盒、查資料庫，還要把越來越長的上下文（KV cache）存起來重複使用。NVIDIA 的答案：Vera CPU 可以單獨成櫃、CPU 與 GPU 用 NVLink-C2C 共享記憶體、BlueField-4 驅動的上下文記憶體儲存層。',
+  layers: [
+    { n: '上下文記憶體儲存層', tag: 'mix', desc: 'CES 2026 發表的 Inference Context Memory Storage：由 BlueField-4 驅動的儲存節點，把 KV cache 從 GPU HBM 卸載到整個 Pod 共享的快閃層。Agent 多輪對話、多次工具呼叫累積下來的上下文可以跨 GPU、跨回合重複使用，不必每次重算 prefill。HBF（高頻寬快閃）未來可能讓這一層更快。', specs: ['BlueField-4', 'Pod 共享 KV cache', 'Spectrum-X', 'HBF（願景）'],
+      items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
+        ...grid(30, 40, 6, 3, 52, 60, 10, 24, 30, C.dpu, 'KV', 'BlueField-4 上下文記憶體儲存節點（NVMe 快閃）'),
+        B(400, 40, 36, 230, 30, C.opt, 'Sw', 'Spectrum-X 乙太網路：GPU ↔ 儲存'),
+        ...grid(30, 300, 4, 1, 80, 60, 14, 0, 24, '#06b6d4', 'HBF', 'HBF 高頻寬快閃層（願景）', F),
+        B(30, 380, 400, 50, 16, '#64748b', '物件儲存 / 資料湖', '訓練資料、日誌、agent 長期記憶')] },
+    { n: 'Vera CPU 機櫃（沙盒 / 工具 / RL 環境）', tag: 'mix', desc: 'Agent 與強化學習（RL）需要大量 CPU：執行模型寫出來的程式、開瀏覽器、呼叫 API、跑 RL 環境與評分器。GPU 如果等 CPU，就是在燒錢——所以 CPU:GPU 比例正在上升。NVIDIA 開始把 CPU 單獨成櫃供應：2026 年與 Meta 的合作包含首次大規模「只有 Grace」的部署，並規劃導入 Vera。', specs: ['CPU-only 機櫃', '程式沙盒 / 瀏覽器', 'RL 環境 rollout'],
+      items: [B(30, 110, 400, 240, 5, C.rack, '', 'CPU 機櫃區'),
+        ...tallRack(45, 130, 110, 200, 10, C.cpu, 'Vera 櫃', 'Vera CPU 運算托盤（純 CPU）'),
+        ...tallRack(175, 130, 110, 200, 10, C.cpu, 'Vera 櫃', 'Vera CPU 運算托盤（純 CPU）'),
+        ...tallRack(305, 130, 110, 200, 10, C.cpu, 'Vera 櫃', 'Vera CPU 運算托盤（純 CPU）')] },
+    { n: 'Vera CPU 節點', tag: 'now', desc: 'Vera：88 個 NVIDIA 自研 Arm「Olympus」核心、176 執行緒，搭配 SOCAMM LPDDR5X（可更換的低功耗記憶體模組），記憶體可達 TB 級；網路走 ConnectX-9 SuperNIC，BlueField-4 負責隔離與安全，讓每個 agent 的沙盒彼此隔開。', specs: ['88 核 / 176 執行緒', 'SOCAMM LPDDR5X', 'TB 級記憶體', 'BlueField-4 隔離'],
+      items: [B(30, 80, 400, 300, 5, '#334155', '', 'CPU 節點 PCB'),
+        B(70, 150, 110, 110, 12, C.cpu, 'Vera', 'Vera CPU（88 核 Olympus）'), B(280, 150, 110, 110, 12, C.cpu, 'Vera', 'Vera CPU'),
+        ...grid(60, 100, 8, 1, 36, 30, 10, 0, 6, '#64748b', '', 'SOCAMM LPDDR5X 記憶體模組'),
+        ...grid(60, 290, 8, 1, 36, 30, 10, 0, 6, '#64748b', '', 'SOCAMM LPDDR5X 記憶體模組'),
+        B(195, 160, 70, 40, 8, C.nic, 'CX-9', 'ConnectX-9 SuperNIC'), B(195, 215, 70, 40, 8, C.dpu, 'BF-4', 'BlueField-4 DPU：零信任隔離、儲存卸載')] },
+    { n: 'Superchip：CPU ↔ GPU 共享記憶體', tag: 'now', desc: 'Vera 與 Rubin 之間是 NVLink-C2C（1.8 TB/s，約 PCIe 6 的 7 倍），而且具快取一致性：GPU 可以直接把 CPU 那 TB 級的 LPDDR 當作第二層記憶體來放 KV cache，CPU 也能直接讀 GPU 的結果，工具呼叫的資料不用來回複製。', specs: ['NVLink-C2C 1.8 TB/s', '快取一致性', '統一位址空間'],
+      items: [B(40, 100, 380, 260, 5, '#334155', '', 'Superchip 板'),
+        B(180, 180, 100, 100, 12, C.cpu, 'Vera', 'Vera CPU'),
+        B(60, 150, 100, 160, 14, C.nv, 'Rubin', 'Rubin GPU（HBM4 288 GB）'), B(300, 150, 100, 160, 14, C.nv, 'Rubin', 'Rubin GPU'),
+        B(160, 222, 20, 16, 10, '#f97316', '', 'NVLink-C2C 1.8 TB/s（一致性）'), B(280, 222, 20, 16, 10, '#f97316', '', 'NVLink-C2C 1.8 TB/s（一致性）'),
+        ...grid(180, 115, 4, 1, 22, 50, 4, 0, 6, '#64748b', '', 'LPDDR5X：GPU 可直接存取的第二層記憶體'),
+        ...grid(180, 295, 4, 1, 22, 50, 4, 0, 6, '#64748b', '', 'LPDDR5X')] },
+  ] };
+
+const amdAgent = {
+  title: 'AMD：EPYC + Instinct，CPU 與 GPU 都賣', gap: 115,
+  intro: 'AMD 是唯一同時擁有頂級 x86 伺服器 CPU 和資料中心 GPU 的公司。Agent 推升 CPU 需求，對 AMD 是雙重利多；而 MI300A 已經證明 CPU 與 GPU 可以放進同一顆封裝、共用同一塊 HBM。',
+  layers: [
+    { n: '記憶體擴充與儲存層', tag: 'mix', desc: 'CXL 記憶體擴充 / 池化（EPYC 支援 CXL）讓 CPU 節點掛上更大的記憶體，放向量資料庫、上下文與 agent 長期記憶；Pensando Salina DPU 負責儲存與前端網路卸載。整櫃 CXL 記憶體池是下一步。', specs: ['CXL 記憶體池', 'Salina DPU', '向量資料庫'],
+      items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
+        ...grid(30, 40, 4, 2, 80, 70, 14, 24, 28, C.hbm, 'CXL', 'CXL 記憶體池設備（願景 / 早期部署）', F),
+        ...grid(30, 230, 4, 1, 80, 70, 14, 0, 26, C.dpu, '儲存', 'Salina DPU 驅動的儲存節點'),
+        B(400, 40, 36, 260, 30, C.opt, 'UEC', 'UEC 乙太網路'),
+        B(30, 330, 400, 90, 14, '#64748b', '物件儲存 / 資料湖', '資料、日誌、agent 長期記憶')] },
+    { n: 'EPYC CPU 機櫃（沙盒 / 工具 / RL）', tag: 'mix', desc: 'AMD 指出 agentic AI 正推升伺服器 CPU 需求：每個 agent 都可能開出多個沙盒、容器與工具程序，RL 訓練更需要成千上萬個並行環境。高核心密度的 EPYC（Venice 最高 256 核）適合大量平行的小任務。', specs: ['高核心密度', '沙盒 / 容器', 'RL 環境'],
+      items: [B(30, 110, 400, 240, 5, C.rack, '', 'CPU 機櫃區'),
+        ...tallRack(45, 130, 110, 200, 10, C.cpu, 'EPYC 櫃', 'EPYC Venice CPU 伺服器'),
+        ...tallRack(175, 130, 110, 200, 10, C.cpu, 'EPYC 櫃', 'EPYC Venice CPU 伺服器'),
+        ...tallRack(305, 130, 110, 200, 10, C.cpu, 'EPYC 櫃', 'EPYC Venice CPU 伺服器')] },
+    { n: 'EPYC Venice 節點', tag: 'now', desc: '2 顆 Venice（Zen 6、2nm，最高 256 核）：大量 DDR5 / MRDIMM 記憶體通道、CXL 記憶體擴充，以 Pollara / Vulcano NIC 連網；SEV-SNP 機密運算讓不同租戶的 agent 在硬體層級彼此隔離。', specs: ['Zen 6 / 2nm', '最高 256 核', 'DDR5 / MRDIMM', 'SEV-SNP'],
+      items: [B(30, 80, 400, 300, 5, '#334155', '', 'CPU 節點 PCB'),
+        B(70, 160, 110, 110, 12, C.cpu, 'Venice', 'EPYC Venice'), B(280, 160, 110, 110, 12, C.cpu, 'Venice', 'EPYC Venice'),
+        ...grid(50, 95, 16, 1, 18, 50, 4.5, 0, 14, '#64748b', '', 'DDR5 / MRDIMM'),
+        ...grid(50, 300, 4, 1, 50, 40, 10, 0, 10, C.hbm, 'CXL', 'CXL 記憶體擴充模組'),
+        B(300, 300, 100, 40, 8, C.nic, 'Vulcano', 'Pensando NIC'), B(195, 190, 70, 50, 8, C.dpu, 'DPU', 'Salina DPU')] },
+    { n: 'CPU + GPU 同封裝：MI300A APU', tag: 'mix', desc: 'AMD 最獨特的牌：MI300A 已把 Zen 4 CPU 晶粒（3 顆 CCD、24 核）和 CDNA 3 GPU 晶粒（6 顆 XCD）放在同一顆 3.5D 封裝，共用 128 GB HBM3（El Capitan 超級電腦）。CPU 和 GPU 看同一塊記憶體，零複製——這是「CPU + GPU 融合」的終極形態，未來是否擴大到 AI 資料中心是重要看點。', specs: ['3 CCD + 6 XCD', '128 GB 統一 HBM3', 'El Capitan'],
+      items: [B(30, 40, 400, 380, 6, C.int, '', '中介層'),
+        ...at([130, 232], [60, 232], 98, 168, 6, C.base, '', '主動式 IOD', { z: 6 }),
+        ...[[138, 70], [240, 70], [138, 145], [240, 145], [138, 242], [240, 242]].map(([x, y]) => B(x, y, 82, 66, 8, C.amd, 'XCD', 'CDNA 3 GPU 晶粒', { z: 12 })),
+        ...[[138, 318], [204, 318], [270, 318]].map(([x, y]) => B(x, y, 58, 66, 8, C.cpu, 'CCD', 'Zen 4 CPU 晶粒（8 核）', { z: 12 })),
+        ...at([45, 88, 330, 373], [60, 240], 40, 160, 26, C.hbm, 'HBM3', 'HBM3：CPU 與 GPU 共用', { z: 6 })] },
+  ] };
+
+const ggAgent = {
+  title: 'Google：Axion + TPU，agent 跑在自家整套堆疊上', gap: 115,
+  intro: 'Google 同時是硬體商、雲端商、模型商（Gemini）與 agent 平台商。它的 agent 基礎設施把 Axion Arm CPU、Titanium 卸載、TPU 與全球儲存系統綁在一起協同設計。',
+  layers: [
+    { n: '儲存與資料層', tag: 'now', desc: 'Colossus 分散式檔案系統、各種資料庫與向量檢索；Titanium 卸載系統把網路與儲存 I/O 從主機 CPU 拿走。Agent 的長期記憶、RAG 檢索資料、上下文快取都在這一層。', specs: ['Colossus', 'Titanium 卸載', '向量檢索'],
+      items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
+        ...grid(30, 40, 6, 3, 52, 60, 10, 24, 28, C.dpu, '儲存', 'Colossus 儲存節點'),
+        B(400, 40, 36, 230, 30, C.opt, 'Jupiter', 'Jupiter 網路'),
+        B(30, 300, 190, 60, 22, C.hbm, '向量檢索', '向量資料庫 / RAG'), B(240, 300, 190, 60, 22, '#06b6d4', '上下文快取', '上下文 / KV 快取層'),
+        B(30, 380, 400, 50, 14, '#64748b', '資料湖', '資料、日誌、agent 長期記憶')] },
+    { n: 'Axion CPU 叢集', tag: 'now', desc: 'Google 自研 Arm CPU Axion（C4A、N4A 等機型）承接一般雲端與 agent 工作負載：程式碼執行沙盒、瀏覽器、Gemini 工具呼叫、資料前處理。Google 也提供 Agent Engine 這類受管 agent 執行環境。', specs: ['Axion（Arm）', 'C4A / N4A', '受管 agent 執行環境'],
+      items: [B(30, 110, 400, 240, 5, C.rack, '', 'CPU 機櫃區'),
+        ...tallRack(45, 130, 110, 200, 10, C.cpu, 'Axion 櫃', 'Axion CPU 伺服器'),
+        ...tallRack(175, 130, 110, 200, 10, C.cpu, 'Axion 櫃', 'Axion CPU 伺服器'),
+        ...tallRack(305, 130, 110, 200, 10, C.cpu, 'Axion 櫃', 'Axion CPU 伺服器')] },
+    { n: 'Axion 節點', tag: 'now', desc: 'Arm Neoverse 核心的 Axion CPU + DDR5，搭配 Titanium 卸載卡處理網路、儲存與安全，CPU 核心幾乎全部留給工作負載；Confidential VM 提供機密運算隔離。', specs: ['Arm Neoverse', 'Titanium', 'Confidential VM'],
+      items: [B(30, 80, 400, 300, 5, '#334155', '', 'CPU 節點 PCB'),
+        B(80, 160, 120, 120, 12, C.cpu, 'Axion', 'Axion CPU'),
+        ...grid(60, 95, 8, 1, 36, 45, 10, 0, 12, '#64748b', '', 'DDR5'),
+        B(250, 160, 140, 60, 10, C.dpu, 'Titanium', 'Titanium 卸載卡：網路 / 儲存 / 安全'), B(250, 235, 140, 45, 8, C.nic, 'NIC', '網路介面')] },
+    { n: 'TPU 主機：Axion + TPU', tag: 'mix', desc: 'TPU 托盤的主機 CPU 正逐步換成 Axion：CPU 負責餵資料、跑 tokenizer、排程多顆 TPU，以及把 KV cache 卸載到主機記憶體。CPU 與 TPU 一起設計，是 Google「整個資料中心是一台電腦」的一部分。', specs: ['Axion 主機', 'PCIe', 'KV 卸載到主機'],
+      items: [B(30, 80, 400, 300, 5, '#334155', '', '主機 + TPU 托盤'),
+        B(60, 180, 90, 90, 12, C.cpu, 'Axion', 'Axion 主機 CPU'),
+        ...grid(60, 100, 4, 1, 20, 60, 4, 0, 8, '#64748b', '', '主機 DDR5（可放 KV cache）'),
+        ...at([190, 310], [110, 240], 100, 100, 12, C.gg, 'TPU', 'Ironwood TPU'),
+        B(150, 215, 40, 16, 8, '#f97316', '', 'PCIe：主機 ↔ TPU')] },
+  ] };
+
 const VENDORS = [
-  { id: 'nv', n: 'NVIDIA', k: '#76b900', scenes: [['封裝拆解', nvPackage], ['系統拆解（托盤→AI 工廠）', nvSystem]],
+  { id: 'nv', n: 'NVIDIA', k: '#76b900', scenes: [['封裝拆解', nvPackage], ['系統拆解（托盤→AI 工廠）', nvSystem], ['Agent 層（CPU + 記憶體）', nvAgent]],
     road: [
       ['2024', 'Blackwell GB200 NVL72', '2 晶粒、HBM3E 192 GB、NVLink 5 1.8 TB/s，72 GPU 一櫃'],
       ['2025', 'Blackwell Ultra GB300 NVL72', 'HBM3E 288 GB、ConnectX-8 800G、Spectrum-XGS'],
       ['2026', 'Vera Rubin NVL144 + Rubin CPX', 'HBM4、NVLink 6 3.6 TB/s、CX-9 1.6T、BlueField-4、CPO 交換器量產'],
       ['2027', 'Rubin Ultra NVL576（Kyber）', '4 晶粒、HBM4E ~1 TB、垂直刀片、800V HVDC', 1],
       ['2028', 'Feynman', '下一代 HBM、更多 3D 堆疊與光學（細節未公布）', 1]],
-    strat: ['<b>全棧垂直整合</b>：CPU + GPU + DPU + NIC + 交換器 + 機櫃 + CUDA，一家全包。', '<b>NVLink 是護城河</b>，但用 NVLink Fusion 開放給第三方 CPU / ASIC，把對手拉進自己的生態。', '<b>機櫃即產品</b>：從 NVL72 到 Kyber NVL576，單櫃功率從 ~130 kW 走向 ~600 kW，推動 800V 直流與全液冷。', '<b>光進機櫃</b>：先在交換器上 CPO，再讓 NVLink 走光。', '<b>延伸到量子</b>：NVQLink / CUDA-Q 讓 GPU 成為 QPU 的控制與糾錯核心。'] },
-  { id: 'amd', n: 'AMD', k: '#e3342f', scenes: [['封裝拆解（3.5D）', amdPackage], ['系統拆解（托盤→叢集）', amdSystem]],
+    strat: ['<b>全棧垂直整合</b>：CPU + GPU + DPU + NIC + 交換器 + 機櫃 + CUDA，一家全包。', '<b>NVLink 是護城河</b>，但用 NVLink Fusion 開放給第三方 CPU / ASIC，把對手拉進自己的生態。', '<b>機櫃即產品</b>：從 NVL72 到 Kyber NVL576，單櫃功率從 ~130 kW 走向 ~600 kW，推動 800V 直流與全液冷。', '<b>光進機櫃</b>：先在交換器上 CPO，再讓 NVLink 走光。', '<b>CPU 重新變重要</b>：Vera 可單獨成櫃（Meta 大規模 Grace-only 部署），CPU 與 GPU 用 NVLink-C2C 共享記憶體，BlueField-4 上下文記憶體儲存讓 agent 的 KV cache 跨回合重用。', '<b>延伸到量子</b>：NVQLink / CUDA-Q 讓 GPU 成為 QPU 的控制與糾錯核心。'] },
+  { id: 'amd', n: 'AMD', k: '#e3342f', scenes: [['封裝拆解（3.5D）', amdPackage], ['系統拆解（托盤→叢集）', amdSystem], ['Agent 層（CPU + APU）', amdAgent]],
     road: [
       ['2023', 'MI300X', 'CDNA 3、3.5D chiplet、192 GB HBM3'],
       ['2024', 'MI325X', '256 GB HBM3E'],
       ['2025', 'MI350X / MI355X', 'CDNA 4、N3P、288 GB HBM3E、FP4/FP6；Pollara 400 UEC NIC'],
       ['2026', 'MI450 + Helios 機櫃', '432 GB HBM4、UALink、Venice、Vulcano 800G、72 GPU 整櫃'],
       ['2027', 'MI500 + Verano', '下一代機櫃方案（細節未公布）', 1]],
-    strat: ['<b>開放對抗封閉</b>：UALink（scale-up）、UEC（scale-out）、OCP 機櫃、ROCm 開源，聯合整個產業對抗 NVLink / CUDA。', '<b>封裝領先</b>：最早量產 3.5D（2.5D 中介層 + 3D 混合鍵合），chiplet 讓良率與產品組合更靈活。', '<b>記憶體容量優勢</b>：每代 HBM 容量都比同期 NVIDIA 大，主打大模型推論的 TCO。', '<b>補齊整櫃能力</b>：收購 ZT Systems 取得機櫃設計，Helios 首次與 NVL 機櫃正面對決。', '<b>每年一代</b>的節奏，並與 OpenAI、Oracle、Meta 綁定大規模部署。'] },
-  { id: 'gg', n: 'Google', k: '#4285f4', scenes: [['封裝拆解', ggPackage], ['系統拆解（托盤→多 Pod）', ggSystem]],
+    strat: ['<b>開放對抗封閉</b>：UALink（scale-up）、UEC（scale-out）、OCP 機櫃、ROCm 開源，聯合整個產業對抗 NVLink / CUDA。', '<b>封裝領先</b>：最早量產 3.5D（2.5D 中介層 + 3D 混合鍵合），chiplet 讓良率與產品組合更靈活。', '<b>記憶體容量優勢</b>：每代 HBM 容量都比同期 NVIDIA 大，主打大模型推論的 TCO。', '<b>補齊整櫃能力</b>：收購 ZT Systems 取得機櫃設計，Helios 首次與 NVL 機櫃正面對決。', '<b>CPU + GPU 雙引擎</b>：agent 推升 EPYC 需求；MI300A 已示範 CPU 與 GPU 同封裝共用 HBM，是「融合」路線的先行者。', '<b>每年一代</b>的節奏，並與 OpenAI、Oracle、Meta 綁定大規模部署。'] },
+  { id: 'gg', n: 'Google', k: '#4285f4', scenes: [['封裝拆解', ggPackage], ['系統拆解（托盤→多 Pod）', ggSystem], ['Agent 層（Axion + 儲存）', ggAgent]],
     road: [
       ['2021', 'TPU v4', '首次以 OCS 光路交換組 4,096 顆 Pod'],
       ['2023', 'TPU v5e / v5p', 'v5p：8,960 顆 Pod'],
       ['2024', 'TPU v6e Trillium', '256×256 MXU、能效大幅提升'],
       ['2025', 'TPU v7 Ironwood', '雙晶粒、192 GB HBM3E、9,216 顆 Superpod、42.5 EF'],
       ['2026–27', 'TPU v8（傳）', '與 Broadcom、聯發科分工；HBM4、更大 Pod', 1]],
-    strat: ['<b>系統級協同設計</b>：TPU、Axion CPU、Jupiter 網路、OCS、液冷、XLA 編譯器、Gemini 模型一起設計。', '<b>不用交換晶片的 scale-up</b>：ICI 直連 3D Torus + OCS 光路交換，便宜、省電、可重構。', '<b>規模優先於單晶片</b>：單顆 TPU 不一定最強，但一個 Pod 9,216 顆、可共享 1.77 PB HBM。', '<b>從自用到外賣</b>：Google Cloud 對外供應 TPU，Anthropic 等大客戶大量採用。', '<b>多元設計夥伴</b>：Broadcom 之外加入聯發科，降低成本並分散供應。'] },
+    strat: ['<b>系統級協同設計</b>：TPU、Axion CPU、Jupiter 網路、OCS、液冷、XLA 編譯器、Gemini 模型一起設計。', '<b>不用交換晶片的 scale-up</b>：ICI 直連 3D Torus + OCS 光路交換，便宜、省電、可重構。', '<b>規模優先於單晶片</b>：單顆 TPU 不一定最強，但一個 Pod 9,216 顆、可共享 1.77 PB HBM。', '<b>從自用到外賣</b>：Google Cloud 對外供應 TPU，Anthropic 等大客戶大量採用。', '<b>Agent 全棧</b>：Axion CPU + Titanium + TPU + 儲存 + Gemini + agent 平台，從晶片到 agent 執行環境都是自己的。', '<b>多元設計夥伴</b>：Broadcom 之外加入聯發科，降低成本並分散供應。'] },
 ];
 
 /* ---------- engine ---------- */
@@ -616,7 +707,62 @@ VENDORS.forEach(v => {
 drawModes(); drawVendorInfo(); buildScene();
 
 /* =========================================================
- * 4. GLOSSARY
+ * 4. AGENT ERA
+ * ========================================================= */
+const HW = { gpu: ['GPU', '#5f9a00'], cpu: ['CPU', '#2563eb'], mem: ['記憶體', '#7c3aed'], net: ['網路/DPU', '#0891b2'], sto: ['儲存', '#64748b'] };
+const STEPS = [
+  ['目標進來', '使用者給任務；系統載入先前的上下文與記憶（同一位使用者上次聊到哪）。', ['net', 'mem', 'sto'], '#0891b2'],
+  ['規劃 / 推理', 'LLM 讀完整個上下文（prefill），再一個 token 一個 token 想下一步（decode）。', ['gpu', 'mem'], '#5f9a00'],
+  ['呼叫工具', '執行模型寫的程式、開瀏覽器、呼叫 API、操作檔案——都在 CPU 沙盒裡跑。', ['cpu', 'net'], '#2563eb'],
+  ['檢索 / 記憶', '查向量資料庫、搜尋、讀文件；把舊的 KV cache 從 CPU 記憶體或快閃拿回來。', ['cpu', 'mem', 'sto'], '#7c3aed'],
+  ['觀察結果', '工具輸出接回上下文，只需「增量 prefill」——前面的 KV cache 能重用就不用重算。', ['gpu', 'mem'], '#5f9a00'],
+  ['子 agent / 驗證', '分派子 agent 平行處理、跑測試或評分器；RL 訓練時這一步要成千上萬個 CPU 環境。', ['cpu', 'gpu', 'net'], '#2563eb'],
+];
+const loopEl = $('#agentLoop');
+STEPS.forEach((s, i) => {
+  const d = el('div', 'step'); d.style.setProperty('--k', s[3]);
+  d.innerHTML = `<div class="no">STEP ${i + 1}</div><h6>${s[0]}</h6><p>${s[1]}</p><div class="hw">${s[2].map(h => `<span style="--k:${HW[h][1]}">${HW[h][0]}</span>`).join('')}</div>`;
+  loopEl.appendChild(d);
+});
+loopEl.appendChild(el('div', 'loop-back', '↺ 回到 STEP 2，直到任務完成——一個任務可能重複上百輪'));
+let stepI = 0, stepAuto = true;
+const steps = [...loopEl.querySelectorAll('.step')];
+const lightStep = i => steps.forEach((s, j) => s.classList.toggle('on', j === i));
+steps.forEach((s, i) => s.addEventListener('click', () => { stepAuto = false; stepI = i; lightStep(i); }));
+lightStep(0);
+setInterval(() => { if (!stepAuto) return; stepI = stepI >= 5 ? 1 : stepI + 1; lightStep(stepI); }, 1800);
+
+const TIERS = [
+  ['片上 SRAM', 'GPU / LPU 晶粒內', 'MB 級', '數十 TB/s', '當下正在算的資料', '#0f766e', 52],
+  ['HBM', '跟 GPU 同封裝', '192–432 GB / GPU', '~8–20 TB/s', '模型權重 + 正在用的 KV cache', '#7c3aed', 61],
+  ['CPU 記憶體（LPDDR / DDR）', '經 NVLink-C2C 或 PCIe', 'TB 級 / 節點', '~0.1–1.8 TB/s', '溢出的 KV cache、工具與沙盒的工作資料', '#2563eb', 70],
+  ['CXL 記憶體池', '整櫃共享', '數十 TB / 櫃', '數百 GB/s', '多個 agent 共用的上下文、向量索引', '#0891b2', 79],
+  ['快閃層（HBF / 上下文記憶體儲存）', '經 DPU 與網路', 'PB 級 / Pod', '數十 GB/s+', '跨回合、跨使用者重用的 KV cache', '#65a30d', 89],
+  ['物件儲存 / 資料湖', '整個資料中心', 'EB 級', '—', 'Agent 長期記憶、日誌、文件、訓練資料', '#475569', 100],
+];
+const pyr = $('#memPyramid');
+TIERS.forEach(t => {
+  const d = el('div', 'tier'); d.style.background = t[5]; d.style.width = t[6] + '%';
+  d.innerHTML = `<span><b>${t[0]}</b><small>${t[1]} · 放：${t[4]}</small></span><span class="m">${t[2]}<br>${t[3]}</span>`;
+  pyr.appendChild(d);
+});
+
+const NEEDS = [
+  ['① CPU 與沙盒', '工具執行、程式沙盒、瀏覽器、RL 環境全靠 CPU。CPU 不夠，昂貴的 GPU 就只能空等。', 'Vera / Grace、EPYC Venice、Axion、Graviton、Xeon'],
+  ['② 上下文記憶體階層', 'KV cache 要能從 HBM 往 CPU 記憶體、CXL、快閃逐層下放，並且跨回合、跨 GPU 重用。', 'NVLink-C2C、CXL、BlueField-4 上下文儲存、HBF'],
+  ['③ 分離式推論', 'Prefill（讀上下文，吃算力）和 decode（逐字輸出，吃頻寬）拆到不同硬體上做，各自最佳化。', 'NVIDIA Dynamo + Rubin CPX、llm-d、Google 推論堆疊'],
+  ['④ 超低延遲 decode', 'Agent 一個任務要跑上百輪，每一輪的延遲都會累加，所以 tokens/秒/使用者很重要。', 'Groq LPU（NVIDIA 授權）、Cerebras、SRAM 為主的架構'],
+  ['⑤ 安全與隔離', 'Agent 會「動手」改檔案、花錢、呼叫 API。需要硬體級機密運算（CPU + GPU TEE）與 DPU 零信任網路。', 'NVIDIA 機密運算、AMD SEV-SNP、Intel TDX、Google Confidential VM'],
+  ['⑥ 前端 / 東西向網路', '除了 GPU 之間的 scale-up / scale-out，GPU ↔ CPU ↔ 儲存 ↔ 外部服務的流量會暴增。', 'BlueField / Salina / Titanium DPU、800G 前端網路'],
+  ['⑦ 調度軟體', '把成千上萬個 agent 的請求、KV cache、工具呼叫排到對的硬體上，決定了整體利用率。', 'Dynamo、vLLM / SGLang、Kubernetes、Pathways'],
+  ['⑧ 邊緣 / 裝置端', '部分 agent 會在手機、筆電上就近執行（隱私、延遲），雲端與裝置分工。', 'Apple / Qualcomm / Intel / AMD NPU、NVIDIA DGX Spark'],
+  ['⑨ 電力與散熱', '全部加起來，瓶頸最後落在電力：GW 級園區、800V 直流、液冷、跨資料中心調度。', '800V HVDC、液冷 CDU、Spectrum-XGS'],
+];
+const needs = $('#needsGrid');
+NEEDS.forEach(n => { const d = el('div', 'need'); d.innerHTML = `<h6>${n[0]}</h6><p>${n[1]}</p><div class="who">代表：${n[2]}</div>`; needs.appendChild(d); });
+
+/* =========================================================
+ * 5. GLOSSARY
  * ========================================================= */
 const GLOSS = [
   ['3.5D IC', '2.5D + 3D 混合封裝', '先把晶粒垂直鍵合（3D，例如運算晶粒疊在 I/O 晶粒上），再把這些 3D 堆疊與 HBM 並排放在中介層上（2.5D）。兼顧垂直的超短連線與水平的大面積。', 'AMD MI300 / MI355X / MI450、Broadcom 3.5D XDSiP', '已量產'],

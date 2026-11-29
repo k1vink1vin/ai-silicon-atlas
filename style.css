@@ -230,3 +230,30 @@ table.cmp{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
   .rung summary{grid-template-columns:1fr}
   .rung .meta{text-align:left}
 }
+
+/* agent era */
+.note{color:var(--ink2);font-size:14px;margin:0 0 12px}
+.loop{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative}
+.step{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--k);border-radius:12px;padding:12px;box-shadow:var(--shadow);cursor:pointer;transition:transform .25s,box-shadow .25s;position:relative}
+.step .no{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink3)}
+.step h6{margin:2px 0 6px;font-size:15px}
+.step p{margin:0;font-size:12.5px;color:var(--ink2)}
+.step .hw{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.step .hw span{font-size:11px;padding:1px 7px;border-radius:999px;color:#fff;background:var(--k)}
+.step.on{transform:translateY(-6px);box-shadow:0 0 0 2px var(--k),var(--shadow)}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:42%;color:var(--ink3);font-weight:700;z-index:1}
+.loop-back{grid-column:1/-1;text-align:center;font-size:13px;color:var(--ink3);border:1px dashed var(--line);border-radius:10px;padding:6px}
+.agent-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pyramid{display:flex;flex-direction:column;gap:6px;align-items:center}
+.tier{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 12px;border-radius:8px;color:#fff;font-size:13px;min-width:0}
+.tier b{font-size:14px}
+.tier small{display:block;opacity:.9;font-size:11.5px}
+.tier .m{font-family:"JetBrains Mono",monospace;font-size:11px;text-align:right;opacity:.95;white-space:nowrap}
+table.cmp.slim{min-width:0}
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.need{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+.need h6{margin:0 0 4px;font-size:15px}
+.need p{margin:0;font-size:13px;color:var(--ink2)}
+.need .who{margin-top:6px;font-size:12px;color:var(--ink3)}
+@media (max-width:960px){.loop{grid-template-columns:repeat(3,1fr)}.step:nth-child(3)::after{content:none}.agent-two{grid-template-columns:1fr}}
+@media (max-width:600px){.loop{grid-template-columns:1fr 1fr}.step::after{content:none!important}.tier{grid-template-columns:1fr}.tier .m{text-align:left}}
