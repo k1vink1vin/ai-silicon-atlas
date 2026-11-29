@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 晶片圖鑑</title>
+<meta name="description" content="CPU / GPU / TPU / ASIC 運算架構、D2D 到資料中心的互連，以及 NVIDIA、AMD、Google 終極願景的 3D 分層拆解。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-dot"></span>AI 晶片圖鑑</a>
+  <nav>
+    <a href="#compute">① 運算架構</a>
+    <a href="#interconnect">② 系統互連</a>
+    <a href="#vision">③ 三家願景 3D</a>
+    <a href="#glossary">④ 未來技術</a>
+  </nav>
+  <button class="theme-btn" id="themeBtn" aria-label="切換深淺色">◐</button>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <p class="eyebrow">AI SILICON ATLAS · 2026</p>
+  <h1>從一顆晶粒，到一座 <em>AI 工廠</em></h1>
+  <p class="lead">AI 算力不是「一顆晶片」的競賽，而是 <b>運算單元 × 記憶體 × 互連 × 封裝 × 機櫃 × 網路</b> 的整體系統工程。這個網站分三步拆給你看：晶片怎麼算、晶片之間怎麼連、三大陣營最後想把整個資料中心蓋成什麼樣子。</p>
+  <div class="hero-stack" aria-hidden="true">
+    <div>晶粒 Die</div><div>封裝 Package</div><div>托盤 Tray</div><div>機櫃 Rack</div><div>叢集 POD</div><div>AI 工廠</div>
+  </div>
+</section>
+
+<!-- ============ 1. COMPUTE ============ -->
+<section id="compute" class="block">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <div>
+      <h2>運算架構：CPU / GPU / TPU(ASIC) / AI 加速器</h2>
+      <p>同樣是「算」，差別在於 <b>控制邏輯 vs. 運算單元</b> 的比例、資料怎麼流動、以及能不能改程式。</p>
+    </div>
+  </div>
+
+  <div class="arch-grid" id="archGrid"></div>
+
+  <h3 class="sub">一張表看懂差異</h3>
+  <div class="table-wrap">
+  <table class="cmp">
+    <thead><tr><th></th><th>CPU</th><th>GPU</th><th>TPU / ASIC</th><th>其他 AI 加速器</th></tr></thead>
+    <tbody>
+      <tr><th>核心思想</th><td>少量強大核心，擅長分支、低延遲</td><td>數萬個簡單核心 SIMT 同時跑同一指令</td><td>把矩陣乘法「硬體化」：脈動陣列 / 專用資料路徑</td><td>資料流、晶圓級、全 SRAM、類比/記憶體內運算</td></tr>
+      <tr><th>晶片面積花在</th><td>快取、分支預測、亂序執行</td><td>SM 運算單元 + Tensor Core</td><td>MXU 矩陣單元（極少控制邏輯）</td><td>依設計：SRAM、可重構單元、晶圓本身</td></tr>
+      <tr><th>記憶體</th><td>DDR5 / MRDIMM / LPDDR5X</td><td>HBM3E → HBM4（每顆 192–432GB）</td><td>HBM（TPU 192GB）、部分用 LPDDR</td><td>大量片上 SRAM（Groq、Cerebras）或 PIM</td></tr>
+      <tr><th>可程式性</th><td>★★★★★ 任何程式</td><td>★★★★ CUDA / ROCm</td><td>★★ XLA / JAX / 專用編譯器</td><td>★–★★★ 各家 SDK</td></tr>
+      <tr><th>每瓦效能（AI）</th><td>低</td><td>高</td><td>最高（針對特定模型）</td><td>特定場景極高（如低延遲推論）</td></tr>
+      <tr><th>在 AI 系統的角色</th><td>主控、資料前處理、調度、KV cache 管理</td><td>訓練 + 推論主力</td><td>雲端巨頭自研，降低 TCO</td><td>利基：超低延遲推論、超大模型</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="sub">主要產品（2024–2027）</h3>
+  <div class="filters" id="prodFilters"></div>
+  <div class="prod-grid" id="prodGrid"></div>
+</section>
+
+<!-- ============ 2. INTERCONNECT ============ -->
+<section id="interconnect" class="block">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <div>
+      <h2>系統互連：從晶粒之間到資料中心之間</h2>
+      <p>AI 模型大到一顆晶片放不下，所以「連線」就是算力。越靠近晶粒，頻寬越高、延遲越低、距離越短；越往外，距離越遠，就需要光。</p>
+    </div>
+  </div>
+
+  <div class="topo-card">
+    <svg id="topoSvg" viewBox="0 0 1000 520" role="img" aria-label="AI 系統互連拓撲圖"></svg>
+    <div class="topo-legend">
+      <span><i style="background:var(--c-d2d)"></i>D2D / C2C（封裝內）</span>
+      <span><i style="background:var(--c-up)"></i>Scale-up（機櫃內 GPU↔GPU）</span>
+      <span><i style="background:var(--c-out)"></i>Scale-out（機櫃之間）</span>
+      <span><i style="background:var(--c-across)"></i>Scale-across（資料中心之間）</span>
+      <span><i style="background:var(--c-fe)"></i>前端 / 儲存（DPU）</span>
+    </div>
+  </div>
+
+  <h3 class="sub">互連的五個層級 <small>點選展開</small></h3>
+  <div class="ladder" id="ladder"></div>
+
+  <h3 class="sub">各家陣營在每一層用什麼</h3>
+  <div class="table-wrap">
+  <table class="cmp camp">
+    <thead><tr><th>層級</th><th class="nv">NVIDIA</th><th class="amd">AMD（開放陣營）</th><th class="gg">Google</th><th>開放標準 / 其他</th></tr></thead>
+    <tbody>
+      <tr><th>D2D 晶粒間</th><td>NV-HBI（Blackwell 雙晶粒 10 TB/s）</td><td>Infinity Fabric AP、SoIC 混合鍵合</td><td>自有 D2D（Ironwood 雙晶粒）</td><td>UCIe 1.1 / 2.0 / 3.0（64 GT/s）、BoW</td></tr>
+      <tr><th>CPU ↔ GPU</th><td>NVLink-C2C 900 GB/s → 1.8 TB/s</td><td>Infinity Fabric / PCIe 6</td><td>PCIe（Axion / x86 主機）</td><td>PCIe 6/7、CXL 3.x / 4.0</td></tr>
+      <tr><th>Scale-up</th><td>NVLink 5（1.8 TB/s）→ NVLink 6（3.6 TB/s）+ NVSwitch；NVLink Fusion 授權第三方</td><td>UALink（先跑在乙太網路上：UALoE），Helios 72 GPU</td><td>ICI + 3D Torus，64 顆一個立方，OCS 再接到 9,216 顆</td><td>UALink 1.0、Broadcom SUE、OCP ESUN</td></tr>
+      <tr><th>Scale-out</th><td>InfiniBand Quantum-X800 / Spectrum-X 乙太網路，ConnectX-8/9 SuperNIC，CPO 交換器</td><td>UEC 乙太網路：Pensando Pollara 400 → Vulcano 800G</td><td>Jupiter 資料中心網路 + OCS 光路交換</td><td>UEC 1.0（2025/6）、RoCEv2</td></tr>
+      <tr><th>前端/儲存</th><td>BlueField-3 → BlueField-4 DPU</td><td>Pensando Salina DPU</td><td>自研 Titanium 卸載晶片</td><td>SmartNIC / IPU（Intel、Marvell）</td></tr>
+      <tr><th>Scale-across</th><td>Spectrum-XGS（跨資料中心）</td><td>UEC 長距離</td><td>多 Pod Multislice、跨區域網路</td><td>DCI 相干光模組 800ZR</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="sub">傳輸介質的演進：銅撐不住了，光往晶片靠</h3>
+  <div class="media-row" id="mediaRow"></div>
+</section>
+
+<!-- ============ 3. VISION 3D ============ -->
+<section id="vision" class="block">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <div>
+      <h2>三家的終極願景：3D 一層一層拆解</h2>
+      <p>拖曳旋轉、滑桿拆開，點任何方塊看說明。斜紋方塊 = <b>願景 / 路線圖 / 研發中</b>，實心 = 已量產或已公布規格。</p>
+    </div>
+  </div>
+
+  <div class="vendor-tabs" id="vendorTabs" role="tablist"></div>
+  <div class="mode-tabs" id="modeTabs" role="tablist"></div>
+
+  <div class="viewer-wrap">
+    <div class="viewer" id="viewer">
+      <div class="stage" id="stage"></div>
+      <div class="tooltip" id="tooltip"></div>
+      <div class="viewer-hint">拖曳旋轉 · 點方塊看說明</div>
+    </div>
+    <aside class="side">
+      <div class="controls">
+        <label>拆解程度 <input type="range" id="explode" min="0" max="1" step="0.01" value="0.7"></label>
+        <div class="btns">
+          <button data-view="iso">等角</button>
+          <button data-view="top">俯視</button>
+          <button data-view="side">側視</button>
+          <button id="spinBtn">自動旋轉</button>
+        </div>
+      </div>
+      <ol class="layer-list" id="layerList"></ol>
+      <div class="info" id="info"></div>
+    </aside>
+  </div>
+
+  <div class="vision-bottom">
+    <div class="roadmap" id="roadmap"></div>
+    <div class="strategy" id="strategy"></div>
+  </div>
+</section>
+
+<!-- ============ 4. GLOSSARY ============ -->
+<section id="glossary" class="block">
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <div>
+      <h2>未來技術詞彙</h2>
+      <p>上面 3D 拆解裡出現的關鍵字，一次講清楚：它解決什麼瓶頸、誰在做、大概何時。</p>
+    </div>
+  </div>
+  <div class="gloss-grid" id="glossGrid"></div>
+</section>
+
+<footer class="foot">
+  <p>資料整理自各公司公開發表（GTC、Computex、AMD Advancing AI、Google Cloud Next、Hot Chips、OCP 等）與產業報導，截至 2026 年。未來世代規格為路線圖或業界推測，以官方最終公布為準。圖中尺寸為示意，非實際比例。</p>
+  <p>本網站僅供教育用途，所有商標屬於各自公司。</p>
+</footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
