@@ -597,6 +597,7 @@ function buildScene() {
   });
   list.innerHTML = '';
   list.style.setProperty('--k', vendor.k);
+  const sm = document.querySelector('.layers summary'); if (sm) sm.textContent = `這一層的組成（${scene.layers.length} 層）`;
   scene.layers.forEach((L, li) => {
     const sw = L.items.find(i => i.label && i.c !== C.floor && i.c !== '#334155' && i.c !== C.rack) || L.items[0];
     const item = el('li', '', `<span class="sw" style="background:${sw.c}"></span><span class="t">${li + 1}. ${L.n}</span>${badge(L.tag)}`);
@@ -689,7 +690,7 @@ function bindDeeper() { const b = info.querySelector('.deeper'); if (b) b.onclic
 
 /* interactions */
 let down = null;
-viewer.addEventListener('pointerdown', e => { if (busy) return; down = { x: e.clientX, y: e.clientY, rx, rz, t: e.target, moved: false }; });
+viewer.addEventListener('pointerdown', e => { if (busy || e.target.closest('.vctl')) return; down = { x: e.clientX, y: e.clientY, rx, rz, t: e.target, moved: false }; });
 window.addEventListener('pointermove', e => {
   if (down) {
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
@@ -823,27 +824,29 @@ const POD_BOM = {
         trays: [['cdu', '×1 套', 'CDU 冷卻分配單元', ''], ['bbu', '多組', '電池備援', ''], ['pwr', '—', '配電', '']] },
     ] },
 };
+let bomIdx = 0;
 function drawBom() {
   const bom = POD_BOM[vendor.id], box = $('#podBom');
   const col = t => TRAY_C[t] || vendor.k;
   const nTray = new Set(bom.racks.flatMap(r => r.trays.map(t => t[2]))).size;
+  if (bomIdx >= bom.racks.length) bomIdx = 0;
+  const r = bom.racks[bomIdx];
+  const total = r.slots.reduce((a, s) => a + s[1], 0);
   box.style.setProperty('--k', vendor.k);
-  box.innerHTML = `<div class="bom-head"><h4>一個 ${vendor.n} POD 裡有什麼？</h4>
-    <div class="bom-stat"><span><b>${bom.racks.length}</b> 種機櫃</span><span><b>${nTray}</b> 種托盤 / 設備</span></div></div>
-    <p class="note">${bom.note}右邊是每種機櫃的「正面圖」示意：由上到下，每一格是一片托盤（tray）。</p>
-    <div class="bom-grid">${bom.racks.map((r, i) => {
-      const total = r.slots.reduce((a, s) => a + s[1], 0);
-      return `<article class="rk ${i === 0 ? 'main' : ''}">
-        <div class="rk-body">
-          <div class="rk-h"><span class="rk-i">${i + 1}</span><div><b>${r.n}</b><small>${r.sub}</small></div></div>
-          <p>${r.role}</p>
-          <div class="rk-qty">數量：${r.qty}</div>
-          <ul class="trays">${r.trays.map(t => `<li><i style="background:${col(t[0])}"></i><span class="q">${t[1]}</span><span><b>${t[2]}</b>${t[3] ? `<small>${t[3]}</small>` : ''}</span></li>`).join('')}</ul>
-          ${r.extra ? `<div class="rk-x">${r.extra}</div>` : ''}
-        </div>
-        <div class="elev" aria-label="${r.n} 機櫃正面示意">${r.slots.map(s => Array.from({ length: s[1] }, () => `<span style="background:${col(s[0])};height:${Math.max(4, Math.min(12, 220 / total)) - 2}px"></span>`).join('')).join('')}</div>
-      </article>`;
-    }).join('')}</div>`;
+  box.innerHTML = `<p class="bom-sum">一個 ${vendor.n} POD 裡有 <b>${bom.racks.length} 種機櫃</b>、<b>${nTray} 種托盤 / 設備</b>。點下面的機櫃看裡面裝了什麼。</p>
+    <div class="rk-pick">${bom.racks.map((x, i) => `<button class="${i === bomIdx ? 'on' : ''}" data-i="${i}">${x.n}</button>`).join('')}</div>
+    <div class="rk">
+      <div class="elev-wrap"><div class="elev" aria-label="${r.n} 機櫃正面示意">${r.slots.map(s => Array.from({ length: s[1] }, () => `<span style="background:${col(s[0])};height:${Math.max(5, Math.min(13, 260 / total)) - 2}px"></span>`).join('')).join('')}</div><small>機櫃正面示意</small></div>
+      <div class="rk-body">
+        <h5>${r.n} <small>${r.sub}</small></h5>
+        <p>${r.role}</p>
+        <div class="rk-qty">在 POD 裡的數量：${r.qty}</div>
+        <ul class="trays">${r.trays.map(t => `<li><i style="background:${col(t[0])}"></i><span class="q">${t[1]}</span><span><b>${t[2]}</b>${t[3] ? `<small>${t[3]}</small>` : ''}</span></li>`).join('')}</ul>
+        ${r.extra ? `<div class="rk-x">${r.extra}</div>` : ''}
+      </div>
+    </div>
+    <p class="note small">${bom.note}</p>`;
+  box.querySelectorAll('.rk-pick button').forEach(b => b.onclick = () => { bomIdx = +b.dataset.i; drawBom(); });
 }
 function drawVendorInfo() {
   drawBom();
@@ -855,7 +858,7 @@ VENDORS.forEach(v => {
   b.onclick = () => {
     if (busy) return;
     playTok++; setPlay(false);
-    vendor = v; levelIdx = 0; [...vt.children].forEach(x => x.classList.toggle('on', x === b));
+    vendor = v; levelIdx = 0; bomIdx = 0; [...vt.children].forEach(x => x.classList.toggle('on', x === b));
     drawVendorInfo(); explodeIn.value = targetExplode; buildScene();
   };
   vt.appendChild(b);
@@ -1094,4 +1097,15 @@ GLOSS.forEach(g => {
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
+
+/* =========================================================
+ * 9. TABS
+ * ========================================================= */
+document.querySelectorAll('.tabs').forEach(tb => {
+  const panels = [...tb.querySelectorAll(':scope > .tab-panel')];
+  const bar = document.createElement('div'); bar.className = 'tab-bar'; bar.setAttribute('role', 'tablist');
+  const pick = i => { panels.forEach((p, j) => { p.hidden = j !== i; }); [...bar.children].forEach((b, j) => { b.classList.toggle('on', j === i); b.setAttribute('aria-selected', j === i); }); };
+  panels.forEach((p, i) => { const b = document.createElement('button'); b.setAttribute('role', 'tab'); b.textContent = p.dataset.tab; b.onclick = () => pick(i); bar.appendChild(b); });
+  tb.prepend(bar); pick(0);
+});
 })();
