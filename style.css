@@ -492,3 +492,4 @@ body{font-size:16.5px;line-height:1.75}
 @media (max-width:1100px) and (min-width:861px){.q-grid{grid-template-columns:repeat(5,1fr)}}
 @media (max-width:860px){.q-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.q-grid{grid-template-columns:1fr}}
+@media (max-width:600px){.vtools{top:12px;bottom:auto}.vtools [data-view]{display:none}}
