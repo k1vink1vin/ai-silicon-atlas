@@ -361,7 +361,7 @@ const focusAt = (arr, i) => { arr[i].focus = true; return arr; };
 /* NVIDIA */
 const nvPod = {
   short: 'AI 工廠 POD', scale: 'GW 級 · 數十萬顆 GPU', title: 'NVIDIA AI 工廠（POD）', gap: 130,
-  intro: '最外層：一座 GW 級的 AI 工廠。上層是運算廳：GPU 機櫃負責「想」，旁邊一排純 CPU 機櫃負責 agent 的「做」（工具執行、程式沙盒、RL 環境）。下層把它們串起來：CPO 光學交換器、上下文記憶體儲存、跨資料中心網路，以及未來的量子處理器。點閃爍的機櫃往下拆；POD 裡有哪幾種機櫃、每種機櫃有哪些托盤，請看視圖下方的「POD 組成清單」。',
+  intro: '最外層：一座 GW 級的 AI 工廠。上層是運算廳：GPU 機櫃負責「想」，旁邊一排純 CPU 機櫃負責 agent 的「做」（工具執行、程式沙盒、RL 環境）。下層把它們串起來：CPO 光學交換器、上下文記憶體儲存、跨資料中心網路，以及未來的量子處理器。點閃爍的機櫃往下拆；POD 裡有哪幾種機櫃、每種機櫃有哪些托盤，請看下方「POD 裡有什麼」分頁。',
   layers: [
     { n: '網路 · 上下文儲存 · 量子', tag: 'mix', desc: 'Scale-out 用 Spectrum-X 乙太網路或 Quantum InfiniBand，CPO 光學交換器 2026 起量產；Spectrum-XGS 把多座資料中心串成一座。BlueField-4 驅動的上下文記憶體儲存（CES 2026）讓 agent 的 KV cache 能跨 GPU、跨回合重用。NVQLink 把量子處理器 QPU 接到 GPU 超級電腦做即時糾錯。', specs: ['Spectrum-X / Quantum-X Photonics', 'BlueField-4 上下文儲存', 'Spectrum-XGS', 'NVQLink → QPU'],
       items: [B(10, 10, 440, 440, 4, C.floor, '', 'AI 工廠樓板'),
@@ -410,7 +410,7 @@ Object.assign(nvPackage, { short: 'GPU 封裝', scale: 'Rubin Ultra · 4 晶粒 
 /* AMD */
 const amdPod = {
   short: 'AI 叢集 POD', scale: 'GW 級 · OpenAI 6 GW 合作', title: 'AMD AI 叢集（POD）', gap: 130,
-  intro: '最外層：AMD 的開放式 AI 叢集。上層運算廳：Helios GPU 機櫃 + EPYC CPU 機櫃（AMD 是唯一 CPU 與 GPU 都頂級的公司，agent 推升 CPU 需求是雙重利多）。下層：UEC 乙太網路、CXL 記憶體池與儲存。點閃爍的機櫃往下拆；POD 裡有哪幾種機櫃、每種機櫃有哪些托盤，請看視圖下方的「POD 組成清單」。',
+  intro: '最外層：AMD 的開放式 AI 叢集。上層運算廳：Helios GPU 機櫃 + EPYC CPU 機櫃（AMD 是唯一 CPU 與 GPU 都頂級的公司，agent 推升 CPU 需求是雙重利多）。下層：UEC 乙太網路、CXL 記憶體池與儲存。點閃爍的機櫃往下拆；POD 裡有哪幾種機櫃、每種機櫃有哪些托盤，請看下方「POD 裡有什麼」分頁。',
   layers: [
     { n: '網路 · 儲存 · 記憶體池', tag: 'mix', desc: '機櫃之間全部走標準乙太網路 + UEC 1.0 傳輸協定（封包噴灑、多路徑、硬體擁塞控制），效能對標 InfiniBand 但開放、多供應商。CXL 記憶體池放向量資料庫與 agent 上下文；Pensando Salina DPU 負責儲存與前端網路。AMD 也與 IBM 合作量子運算。', specs: ['UEC 1.0', 'CXL 記憶體池', 'Salina DPU', 'IBM 量子合作'],
       items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
@@ -457,7 +457,7 @@ Object.assign(amdPackage, { short: 'GPU 封裝（3.5D）', scale: 'MI450 · 432 
 /* GOOGLE */
 const ggPod = {
   short: '多 Pod 資料中心', scale: '數十萬顆 TPU', title: 'Google 多 Pod 資料中心', gap: 130,
-  intro: '最外層：Google 把整個資料中心當成一台電腦。上層是多個 TPU Superpod + Axion CPU 叢集（agent 沙盒、工具執行、資料前處理）；下層是 Jupiter 網路 + OCS 光路交換與 Colossus 儲存。Pathways / Multislice 讓一個訓練任務跨多個 Pod。點閃爍的 Pod 往下拆；POD 裡有哪幾種機櫃、每種機櫃有哪些托盤，請看視圖下方的「POD 組成清單」。',
+  intro: '最外層：Google 把整個資料中心當成一台電腦。上層是多個 TPU Superpod + Axion CPU 叢集（agent 沙盒、工具執行、資料前處理）；下層是 Jupiter 網路 + OCS 光路交換與 Colossus 儲存。Pathways / Multislice 讓一個訓練任務跨多個 Pod。點閃爍的 Pod 往下拆；POD 裡有哪幾種機櫃、每種機櫃有哪些托盤，請看下方「POD 裡有什麼」分頁。',
   layers: [
     { n: 'Jupiter 網路 · 儲存 · 量子', tag: 'mix', desc: 'Jupiter 資料中心網路以 OCS（MEMS 光路交換）取代傳統 spine，可依工作負載重組拓撲；Colossus 分散式儲存放資料、檢索索引與 agent 長期記憶。Willow 量子晶片是更遠期的另一條運算路線。', specs: ['Jupiter + OCS', 'Colossus', 'Willow（願景）'],
       items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
