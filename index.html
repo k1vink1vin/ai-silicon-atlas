@@ -12,14 +12,16 @@
 </head>
 <body>
 
+<div class="progress" id="progress"></div>
 <header class="topbar">
   <a class="brand" href="#top"><span class="brand-dot"></span>AI 晶片圖鑑</a>
-  <nav>
-    <a href="#compute">① 運算架構</a>
-    <a href="#interconnect">② 系統互連</a>
-    <a href="#vision">③ 三家願景 3D</a>
-    <a href="#agent">④ Agent 時代</a>
-    <a href="#glossary">⑤ 未來技術</a>
+  <nav id="mainNav">
+    <a href="#compute">① 運算</a>
+    <a href="#packaging">② 封裝</a>
+    <a href="#interconnect">③ 互連</a>
+    <a href="#vision">④ 三家願景 3D</a>
+    <a href="#agent">⑤ Agent</a>
+    <a href="#glossary">⑥ 詞彙</a>
   </nav>
   <button class="theme-btn" id="themeBtn" aria-label="切換深淺色">◐</button>
 </header>
@@ -29,9 +31,20 @@
 <section class="hero">
   <p class="eyebrow">AI SILICON ATLAS · 2026</p>
   <h1>從一顆晶粒，到一座 <em>AI 工廠</em></h1>
-  <p class="lead">AI 算力不是「一顆晶片」的競賽，而是 <b>運算單元 × 記憶體 × 互連 × 封裝 × 機櫃 × 網路</b> 的整體系統工程。這個網站分三步拆給你看：晶片怎麼算、晶片之間怎麼連、三大陣營最後想把整個資料中心蓋成什麼樣子。</p>
+  <p class="lead">AI 算力不是「一顆晶片」的競賽，而是 <b>運算單元 × 記憶體 × 互連 × 封裝 × 機櫃 × 網路</b> 的整體系統工程。這個網站用白話一步步拆給你看：晶片怎麼算、怎麼封裝、怎麼連線，以及 NVIDIA、AMD、Google 最後想把整座資料中心蓋成什麼樣子。<span class="hint">看到<span class="term demo">虛線底的詞</span>，滑過或點一下就有白話解釋。</span></p>
   <div class="hero-stack" aria-hidden="true">
     <div>晶粒 Die</div><div>封裝 Package</div><div>托盤 Tray</div><div>機櫃 Rack</div><div>叢集 POD</div><div>AI 工廠</div>
+  </div>
+</section>
+
+<section class="quick" aria-label="30 秒看懂">
+  <h2 class="qh">30 秒看懂 AI 算力</h2>
+  <div class="q-grid">
+    <a class="q" href="#compute"><span class="qi">🧮</span><b>晶片＝工人</b><span>CPU 像幾位博士，什麼都會；GPU 像上萬名工讀生同時算；TPU / ASIC 像專用產線，最快最省電但只做一件事。</span></a>
+    <a class="q" href="#packaging"><span class="qi">🧱</span><b>封裝＝街區</b><span>把運算晶片和記憶體蓋在同一個街區，甚至疊成一棟樓。距離越短，搬資料越快越省電。</span></a>
+    <a class="q" href="#interconnect"><span class="qi">🛣️</span><b>互連＝道路</b><span>模型大到要上萬顆晶片一起算：封裝內是巷弄，機櫃內是高速公路，機櫃之間是跨城鐵路。</span></a>
+    <a class="q" href="#vision"><span class="qi">🏭</span><b>POD＝工廠</b><span>整座資料中心就是一台 AI 電腦。三家公司各有不同藍圖，可以從工廠一路拆到晶片。</span></a>
+    <a class="q" href="#agent"><span class="qi">🤖</span><b>Agent＝會動手的 AI</b><span>AI 開始自己查資料、寫程式、操作工具，CPU 和記憶體重新變得重要。</span></a>
   </div>
 </section>
 
@@ -44,10 +57,49 @@
       <p>同樣是「算」，差別在於 <b>控制邏輯 vs. 運算單元</b> 的比例、資料怎麼流動、以及能不能改程式。</p>
     </div>
   </div>
+  <div class="plain"><b>白話版</b>AI 的運算幾乎都是「大量的乘法再加總」（矩陣乘法）。CPU 擅長複雜但少量的工作；GPU 把晶片塞滿上萬個小計算單元同時算；TPU 這類 ASIC 更進一步，把矩陣乘法直接做成硬體產線。越專用，越快越省電，但也越不靈活。</div>
 
   <div class="arch-grid" id="archGrid"></div>
 
-  <h3 class="sub">一張表看懂差異</h3>
+  <h3 class="sub">AI 加速器 vs. GPU：差在哪？</h3>
+  <div class="avg">
+    <div class="venn">
+      <div class="ring"><span class="rl">AI 加速器（廣義）＝ 所有專門用來跑 AI 的晶片</span>
+        <div class="vchips">
+          <span class="vc" style="--k:#5f9a00"><b>GPU</b><small>通用平行運算</small></span>
+          <span class="vc" style="--k:#2f6fe4"><b>TPU / ASIC</b><small>雲端巨頭自研</small></span>
+          <span class="vc" style="--k:#7c3aed"><b>NPU</b><small>手機、筆電內建</small></span>
+          <span class="vc" style="--k:#db2777"><b>LPU / 晶圓級 / PIM</b><small>新創架構</small></span>
+        </div>
+      </div>
+      <p class="note">新聞說的「GPU vs. AI 加速器」，通常是指 <b>GPU</b> 和 <b>狹義的 AI 加速器</b>（為 AI 量身訂做的 ASIC，例如 TPU、Trainium）。廣義來說，GPU 本身也算一種 AI 加速器。</p>
+    </div>
+    <div class="analogy">
+      <div class="an" style="--k:#5f9a00"><span class="qi">🍳</span><b>GPU ＝ 萬用大廚房</b><p>什麼菜都能做，換菜單只要換食譜（改程式）。但廚房裡有很多用不到的設備，比較耗電、也比較貴。</p></div>
+      <div class="an" style="--k:#2f6fe4"><span class="qi">🏭</span><b>AI 加速器（ASIC）＝ 專用生產線</b><p>只做一種產品，做得又快又省。但如果產品（AI 模型架構）大改，產線可能要重蓋，而且蓋一條要好幾年、好幾億美元。</p></div>
+    </div>
+  </div>
+  <div class="table-wrap">
+  <table class="cmp vs">
+    <thead><tr><th></th><th class="nv">GPU</th><th class="gg">專用 AI 加速器（ASIC / TPU / NPU）</th></tr></thead>
+    <tbody>
+      <tr><th>設計目標</th><td>通用平行運算：圖形、科學計算、AI 都能做</td><td>只為 AI，甚至只為特定類型的模型設計</td></tr>
+      <tr><th>晶片裡有什麼</th><td>上萬個可程式核心 + Tensor Core 矩陣單元</td><td>大型矩陣單元（脈動陣列）+ 大量 SRAM，控制邏輯很少</td></tr>
+      <tr><th>遇到新模型</th><td>寫程式就能跑，適應力高</td><td>要靠編譯器轉換；架構大改時效率可能下降</td></tr>
+      <tr><th>軟體生態</th><td>NVIDIA CUDA 累積近 20 年，工具最完整；AMD ROCm 追趕中</td><td>各家自有（XLA / JAX、AWS Neuron…），生態較窄</td></tr>
+      <tr><th>效能 / 成本</th><td>效能高，但單顆售價高，含不少用不到的通用電路</td><td>針對自家工作負載可更省電，每個 token 成本更低</td></tr>
+      <tr><th>怎麼取得</th><td>可以直接買伺服器，或在任何雲端租用</td><td>多半只在自家雲端租用（Google TPU 已開始對外大量供應）</td></tr>
+      <tr><th>開發門檻</th><td>買來就能用</td><td>自研要數億美元、2–3 年，通常找 Broadcom、Marvell、聯發科、世芯、創意等設計夥伴</td></tr>
+      <tr><th>代表產品</th><td>NVIDIA B300 / Rubin、AMD MI355X / MI450</td><td>Google TPU、AWS Trainium、Meta MTIA、微軟 Maia、手機 NPU</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="why">
+    <div><h5>為什麼雲端巨頭還要自研 ASIC？</h5><ul><li>規模夠大：自己的 AI 服務每天跑數兆個 token，省 30% 電就是天文數字</li><li>降低對 NVIDIA 的依賴，價格談判更有籌碼</li><li>可以和自家模型、網路、資料中心一起協同設計</li></ul></div>
+    <div><h5>為什麼 GPU 仍是主流？</h5><ul><li>AI 模型每幾個月就換架構，GPU 最不怕變</li><li>CUDA 生態與工程師人才最多，買來就能用</li><li>NVIDIA 也把整個系統（網路、機櫃、軟體）一起賣，交貨就能開工</li></ul></div>
+  </div>
+
+  <h3 class="sub">CPU / GPU / TPU / 其他：一張表看懂</h3>
   <div class="table-wrap">
   <table class="cmp">
     <thead><tr><th></th><th>CPU</th><th>GPU</th><th>TPU / ASIC</th><th>其他 AI 加速器</th></tr></thead>
@@ -67,15 +119,58 @@
   <div class="prod-grid" id="prodGrid"></div>
 </section>
 
-<!-- ============ 2. INTERCONNECT ============ -->
-<section id="interconnect" class="block">
+<!-- ============ 2. PACKAGING ============ -->
+<section id="packaging" class="block">
   <div class="sec-head">
     <span class="sec-num">02</span>
+    <div>
+      <h2>封裝：把晶片「拼」在一起</h2>
+      <p>電晶體越來越難再縮小，單顆晶片也有尺寸上限（光罩大小），所以效能提升越來越靠<b>封裝</b>：把好幾顆晶粒和記憶體擺得更近、疊得更高。</p>
+    </div>
+  </div>
+  <div class="plain"><b>白話版</b>把晶片想成大樓、記憶體想成倉庫。傳統做法是各蓋各的，中間靠主機板上的長馬路連接（2D）；2.5D 是把大樓和倉庫蓋在同一塊地基上，中間只隔一條巷子；3D 是直接把倉庫疊在大樓上面，搭電梯上下。3.5D 則是兩種一起用。</div>
+  <div class="pkg-grid" id="pkgGrid"></div>
+
+  <h3 class="sub">不只台積電：各家的 2.5D / 3D 封裝技術</h3>
+  <p class="note">先進封裝有三種玩家：<b>晶圓代工廠</b>（台積電、Intel、三星）、<b>專業封測廠 OSAT</b>（日月光、Amkor、長電…），以及把自己產品疊成 3D 的<b>記憶體廠</b>。</p>
+  <div class="table-wrap">
+  <table class="cmp pkg">
+    <thead><tr><th>廠商</th><th>類型</th><th>2.5D（並排）</th><th>3D（堆疊）</th><th>代表應用</th></tr></thead>
+    <tbody>
+      <tr><th>台積電 TSMC</th><td>晶圓代工</td><td>CoWoS-S / -R / -L、InFO（含 InFO-LSI）、SoW-X 晶圓級</td><td>SoIC（混合鍵合）</td><td>NVIDIA、AMD、Google TPU、AWS、Broadcom 幾乎所有 AI 晶片</td></tr>
+      <tr><th>Intel Foundry</th><td>IDM / 代工</td><td>EMIB（嵌入式矽橋，不用整片中介層）、EMIB-T（加 TSV）</td><td>Foveros、Foveros Direct（混合鍵合）</td><td>Xeon 6、Ponte Vecchio、Core Ultra；開放外部客戶</td></tr>
+      <tr><th>三星 Samsung</th><td>IDM / 代工</td><td>I-Cube S（矽中介層）、I-Cube E（矽橋）、H-Cube</td><td>X-Cube、SAINT</td><td>可一站提供 HBM + 邏輯晶片 + 封裝</td></tr>
+      <tr><th>日月光 ASE / 矽品 SPIL</th><td>封測 OSAT</td><td>FOCoS、FOCoS-Bridge（VIPack 平台）；承接 CoWoS 後段（oS）</td><td>VIPack 3D 方案</td><td>AI 晶片後段、網通與客製 ASIC</td></tr>
+      <tr><th>Amkor 艾克爾</th><td>封測 OSAT</td><td>S-SWIFT、S-Connect（橋接）</td><td>3D 堆疊方案</td><td>與台積電合作美國亞利桑那先進封裝</td></tr>
+      <tr><th>長電科技 JCET</th><td>封測 OSAT（中國）</td><td>XDFOI 扇出型 2.5D</td><td>—</td><td>中國高效能與 AI 晶片</td></tr>
+      <tr><th>力成 PTI</th><td>封測 OSAT</td><td>面板級扇出封裝 FOPLP</td><td>—</td><td>面板級封裝先行者</td></tr>
+      <tr><th>SK 海力士 / 三星 / 美光</th><td>記憶體</td><td>—</td><td>HBM：用 TSV 把 12–16 層 DRAM 疊起來（MR-MUF、TC-NCF），HBM4E 之後導入混合鍵合</td><td>每一顆 AI GPU / ASIC 旁邊的 HBM</td></tr>
+      <tr><th>Sony</th><td>影像感測器</td><td>—</td><td>最早量產銅對銅混合鍵合（手機相機感測器）</td><td>證明混合鍵合可以大量生產</td></tr>
+      <tr><th>設備商</th><td>封裝設備</td><td colspan="2">BESI、ASMPT、韓美 Hanmi（HBM 熱壓鍵合機）、Applied Materials、K&amp;S 等</td><td>沒有這些機台，封裝就做不出來</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 class="sub">接下來的封裝趨勢</h3>
+  <div class="trend">
+    <div><b>更大</b><p>CoWoS 從 3 倍光罩做到 9 倍以上，接著是整片晶圓（SoW）。</p></div>
+    <div><b>改用方形面板</b><p>圓形晶圓邊角浪費大，業界轉向方形面板級封裝（台積電 CoPoS、力成 FOPLP）。</p></div>
+    <div><b>玻璃基板</b><p>Intel、三星、SKC 等研發玻璃核心基板：更平、更耐熱，撐得住超大封裝。</p></div>
+    <div><b>混合鍵合</b><p>不用凸塊，銅直接對銅接合，間距小於 10µm，3D 堆疊的關鍵。</p></div>
+    <div><b>光進封裝（CPO）</b><p>把光學元件放進封裝裡，訊號在晶片旁邊就轉成光送出去。</p></div>
+  </div>
+</section>
+
+<!-- ============ 3. INTERCONNECT ============ -->
+<section id="interconnect" class="block">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
     <div>
       <h2>系統互連：從晶粒之間到資料中心之間</h2>
       <p>AI 模型大到一顆晶片放不下，所以「連線」就是算力。越靠近晶粒，頻寬越高、延遲越低、距離越短；越往外，距離越遠，就需要光。</p>
     </div>
   </div>
+  <div class="plain"><b>白話版</b>想像上萬個工人要合力完成一件事，他們之間的道路決定了效率：同一個封裝裡的晶片走「巷弄」（最快、最短）；同一個機櫃裡的 GPU 走「專用高速公路」（NVLink、UALink）；機櫃和機櫃之間走「城際鐵路」（InfiniBand、乙太網路）；資料中心之間則是「跨城光纖」。距離越遠，越需要用光來傳。</div>
 
   <div class="topo-card">
     <svg id="topoSvg" viewBox="0 0 1000 520" role="img" aria-label="AI 系統互連拓撲圖"></svg>
@@ -113,13 +208,14 @@
 <!-- ============ 3. VISION 3D ============ -->
 <section id="vision" class="block">
   <div class="sec-head">
-    <span class="sec-num">03</span>
+    <span class="sec-num">04</span>
     <div>
       <h2>三家的終極願景：3D 一層一層拆解</h2>
       <p>每家一個視圖：從<b>最大的 POD</b> 開始，像鏡頭一路往下鑽——POD → 機櫃 → 托盤 → 封裝 → 晶粒堆疊。按「▶ 從 POD 自動拆解」看完整過程，或點<b>閃爍的方塊</b>自己往下拆。可拖曳旋轉、滑桿控制拆開程度。斜紋方塊 = <b>願景 / 路線圖</b>，實心 = 已量產或已公布規格。</p>
     </div>
   </div>
 
+  <div class="plain"><b>白話版</b>三家公司都想蓋「AI 工廠」，但打法不同：<b style="color:var(--nv)">NVIDIA</b> 從晶片到機櫃到軟體全部自己做；<b style="color:var(--amd)">AMD</b> 聯合整個產業，用開放標準對抗；<b style="color:var(--gg)">Google</b> 為自家服務量身打造整套系統。按下面的「▶ 從 POD 自動拆解」，從整座工廠一路看到晶片內部。</div>
   <div class="vendor-tabs" id="vendorTabs" role="tablist"></div>
   <div class="stepper" id="modeTabs"></div>
 
@@ -159,7 +255,7 @@
 <!-- ============ 4. AGENT ERA ============ -->
 <section id="agent" class="block">
   <div class="sec-head">
-    <span class="sec-num">04</span>
+    <span class="sec-num">05</span>
     <div>
       <h2>Agent 時代：GPU 在想，CPU 在做，記憶體在記</h2>
       <p>聊天機器人是「一個問題 → 一次 GPU 推論」。Agent 是一個<b>迴圈</b>：想 → 用工具 → 看結果 → 再想，一個任務可能跑上百輪、開好幾個子 agent。瓶頸不再只有 GPU 算力，還包括 <b>CPU、上下文記憶體、網路與安全隔離</b>。</p>
@@ -201,7 +297,7 @@
 <!-- ============ 5. GLOSSARY ============ -->
 <section id="glossary" class="block">
   <div class="sec-head">
-    <span class="sec-num">05</span>
+    <span class="sec-num">06</span>
     <div>
       <h2>未來技術詞彙</h2>
       <p>上面 3D 拆解裡出現的關鍵字，一次講清楚：它解決什麼瓶頸、誰在做、大概何時。</p>
@@ -210,6 +306,8 @@
   <div class="gloss-grid" id="glossGrid"></div>
 </section>
 
+<a href="#top" class="totop" id="toTop" aria-label="回到頂端">↑</a>
+<div class="term-pop" id="termPop"></div>
 <footer class="foot">
   <p>資料整理自各公司公開發表（GTC、Computex、AMD Advancing AI、Google Cloud Next、Hot Chips、OCP 等）與產業報導，截至 2026 年。未來世代規格為路線圖或業界推測，以官方最終公布為準。圖中尺寸為示意，非實際比例。</p>
   <p>本網站僅供教育用途，所有商標屬於各自公司。</p>

@@ -849,4 +849,156 @@ GLOSS.forEach(g => {
   d.innerHTML = `<h4>${g[0]}</h4><div class="full">${g[1]}</div><p>${g[2]}</p><div class="row"><b>誰在做：</b>${g[3]}</div><div class="row"><b>時程：</b>${g[4]}</div>`;
   gg.appendChild(d);
 });
+/* =========================================================
+ * 6. PACKAGING DIAGRAMS
+ * ========================================================= */
+(function pkg() {
+  const sub = '#6b7280', intp = '#c0c7d0', chip = '#3d7be8', hbm = '#8b5cf6', pcb = '#15803d', bump = '#f59e0b';
+  const hbmStack = (x, y, n) => Array.from({ length: n }, (_, i) => `<rect x="${x}" y="${y - (i + 1) * 9}" width="44" height="8" rx="1.5" fill="${hbm}" opacity="${1 - i * 0.07}"/>`).join('') + Array.from({ length: n }, (_, i) => `<line x1="${x + 14}" y1="${y - i * 9}" x2="${x + 14}" y2="${y - i * 9 - 9}" stroke="#fde68a" stroke-width="1.3"/><line x1="${x + 30}" y1="${y - i * 9}" x2="${x + 30}" y2="${y - i * 9 - 9}" stroke="#fde68a" stroke-width="1.3"/>`).join('');
+  const bumps = (x, y, w) => Array.from({ length: Math.floor(w / 9) }, (_, i) => `<circle cx="${x + 4 + i * 9}" cy="${y}" r="2.2" fill="${bump}"/>`).join('');
+  const T = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="10.5" fill="currentColor">${t}</text>`;
+  const D = {
+    '2D': `<rect x="10" y="132" width="260" height="14" rx="2" fill="${pcb}"/>${T(140, 160, '主機板 PCB')}
+      <rect x="25" y="108" width="80" height="22" rx="3" fill="${sub}"/><rect x="40" y="88" width="50" height="20" rx="2" fill="${chip}"/>${T(65, 82, '處理器')}
+      <rect x="175" y="108" width="80" height="22" rx="3" fill="${sub}"/><rect x="190" y="88" width="50" height="20" rx="2" fill="${hbm}"/>${T(215, 82, '記憶體')}
+      <path d="M105 120 H175" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 4"/>${T(140, 113, '幾公分的長路')}`,
+    '2.5D': `<rect x="10" y="132" width="260" height="14" rx="2" fill="${sub}"/>${T(140, 160, '封裝基板')}
+      <rect x="25" y="114" width="230" height="14" rx="2" fill="${intp}"/>${T(140, 124, '中介層 / 矽橋（超細走線）')}
+      ${bumps(30, 112, 220)}
+      <rect x="40" y="80" width="44" height="30" rx="2" fill="${hbm}"/>${T(62, 74, 'HBM')}
+      <rect x="95" y="76" width="90" height="34" rx="2" fill="${chip}"/>${T(140, 70, '運算晶粒')}
+      <rect x="196" y="80" width="44" height="30" rx="2" fill="${hbm}"/>${T(218, 74, 'HBM')}
+      <path d="M84 104 H95 M185 104 H196" stroke="#22c55e" stroke-width="3"/>`,
+    '3D': `<rect x="10" y="132" width="260" height="14" rx="2" fill="${sub}"/>${T(140, 160, '封裝基板')}
+      ${bumps(80, 129, 120)}
+      <rect x="80" y="104" width="120" height="22" rx="2" fill="${chip}"/>${T(140, 119, '下層晶粒（邏輯 / I/O）', 'middle').replace('currentColor', '#fff')}
+      <rect x="80" y="80" width="120" height="22" rx="2" fill="#0ea5e9"/>${T(140, 95, '上層晶粒（運算 / SRAM）').replace('currentColor', '#fff')}
+      ${[100, 120, 140, 160, 180].map(x => `<line x1="${x}" y1="80" x2="${x}" y2="126" stroke="#fde68a" stroke-width="1.5"/>`).join('')}
+      ${T(140, 72, '垂直疊起來，TSV / 混合鍵合直通')}`,
+    '3.5D': `<rect x="10" y="132" width="260" height="14" rx="2" fill="${sub}"/>${T(140, 160, '封裝基板')}
+      <rect x="25" y="114" width="230" height="14" rx="2" fill="${intp}"/>${bumps(30, 112, 220)}
+      ${hbmStack(35, 110, 7)}${T(57, 40, 'HBM')}
+      <rect x="95" y="88" width="90" height="22" rx="2" fill="${sub}"/><text x="140" y="103" text-anchor="middle" font-size="10" fill="#fff">I/O 基底晶粒</text>
+      <rect x="99" y="64" width="40" height="22" rx="2" fill="${chip}"/><rect x="141" y="64" width="40" height="22" rx="2" fill="${chip}"/>${T(140, 57, '運算晶粒疊上去')}
+      ${hbmStack(200, 110, 7)}${T(222, 40, 'HBM')}`,
+  };
+  const CARDS = [
+    ['2D', '傳統封裝', '每顆晶片各自封裝，再透過主機板連線。', '便宜、成熟', '距離長、頻寬低、耗電', '一般電腦的 CPU 與記憶體條'],
+    ['2.5D', '並排在中介層上', '晶粒與 HBM 並排放在一塊有超細線路的「中介層」上，距離只有幾毫米。', '頻寬大增，各晶粒可用不同製程', '中介層貴、面積受限，產能吃緊', 'NVIDIA Blackwell、Google TPU（CoWoS）、Intel（EMIB）'],
+    ['3D', '垂直堆疊', '晶粒直接疊在晶粒上，用 TSV 或混合鍵合上下相連。', '距離最短、密度最高、最省電', '散熱困難、良率與測試更難', 'HBM 記憶體、AMD 3D V-Cache、Intel Foveros'],
+    ['3.5D', '2.5D + 3D 一起用', '先把運算晶粒疊在基底晶粒上（3D），再和 HBM 並排放在中介層上（2.5D）。', '兼顧垂直的短距離與水平的大面積', '最複雜、最貴', 'AMD MI300 / MI355X、Broadcom 3.5D XDSiP'],
+  ];
+  const g = document.getElementById('pkgGrid');
+  CARDS.forEach(c => {
+    const d = document.createElement('article'); d.className = 'pk';
+    d.innerHTML = `<div class="pk-h"><span class="pk-d">${c[0]}</span><b>${c[1]}</b></div><svg viewBox="0 0 280 168" role="img" aria-label="${c[0]} 封裝剖面示意">${D[c[0]]}</svg><p>${c[2]}</p>
+      <div class="pc"><span class="pro">＋ ${c[3]}</span><span class="con">－ ${c[4]}</span></div><div class="ex">例：${c[5]}</div>`;
+    g.appendChild(d);
+  });
+})();
+
+/* =========================================================
+ * 7. PLAIN-LANGUAGE TERM TOOLTIPS
+ * ========================================================= */
+(function terms() {
+  const TERMS = {
+    'HBM': '高頻寬記憶體：把 8–16 層 DRAM 疊起來，緊貼在 AI 晶片旁邊。像在工廠旁直接蓋倉庫。',
+    'SRAM': '晶片內部最快、但容量很小的記憶體。',
+    'TSV': '矽穿孔：在晶片上打垂直小洞灌入銅，讓疊起來的晶片上下相通。',
+    '中介層': '放在晶片和基板之間的「轉接板」，上面有極細的線路，讓晶片和記憶體能密集連線。',
+    '晶粒': '從晶圓切下來的一小塊晶片本體（die）。',
+    'chiplet': '把一顆大晶片拆成幾個小晶粒再拼起來，像樂高，良率更高、更有彈性。',
+    '光罩': '曝光機一次能印出的最大面積（約 26×33 mm），單一晶粒不能超過它。',
+    'CoWoS': '台積電的 2.5D 先進封裝技術，大部分 AI 晶片都用它。',
+    'NVLink': 'NVIDIA 專用的 GPU 對 GPU 高速連線，讓很多 GPU 像一顆大 GPU。',
+    'UALink': '由 AMD、Intel、Google 等推動的開放版「NVLink」。',
+    'InfiniBand': '超級電腦常用的高速、低延遲網路，現由 NVIDIA 主導。',
+    'UEC': '超乙太網路聯盟：把一般乙太網路改良到適合 AI 訓練的開放標準。',
+    'CPO': '共同封裝光學：把光學元件直接放進晶片封裝，訊號在晶片旁就轉成光傳出去，更省電。',
+    'OCS': '光路交換：用微小鏡子直接轉向光訊號的交換機，Google 大量使用。',
+    'KV cache': 'AI 模型「記住」前文的暫存資料。對話越長、agent 跑越久，它就越大。',
+    'prefill': 'AI 先把你給的整段內容讀一遍的階段，很吃算力。',
+    'decode': 'AI 一個字一個字產生回答的階段，很吃記憶體頻寬。',
+    'DPU': '資料處理器：專門處理網路、儲存與安全的晶片，替 CPU 分擔雜事。',
+    'NIC': '網路卡：讓伺服器連上網路的晶片。',
+    'ASIC': '特定用途晶片：為單一任務量身打造的晶片，效率高但不靈活。',
+    'NPU': '神經網路處理器：手機、筆電裡專門跑 AI 的小型加速器。',
+    'CUDA': 'NVIDIA 的 GPU 程式開發平台，累積近 20 年，是它最大的護城河之一。',
+    '脈動陣列': '一格一格排好的乘加單元，資料像心跳脈動一樣流過去，非常適合矩陣乘法。',
+    'Tensor Core': 'GPU 裡專門做矩陣乘法的硬體單元。',
+    'MXU': 'TPU 裡的矩陣乘法單元（脈動陣列）。',
+    'Scale-up': '把同一個機櫃內的 GPU 綁成「一台超大電腦」，共享記憶體。',
+    'Scale-out': '把很多機櫃透過網路連起來，一起做同一件工作。',
+    'CXL': '一種讓 CPU 能共享、擴充記憶體的標準連線。',
+    'PCIe': '電腦裡最通用的高速連接標準（顯示卡插槽就是它）。',
+    'RDMA': '遠端直接記憶體存取：電腦之間直接讀寫對方記憶體，不必經過 CPU，所以很快。',
+    'SerDes': '把平行資料轉成高速序列訊號傳送的電路，所有高速連線都靠它。',
+    'FP4': '4 位元精度的數字格式：精度較低，但算得更快、更省記憶體。',
+    'FP8': '8 位元精度的數字格式，AI 訓練與推論常用。',
+    '混合鍵合': '不用焊球，讓上下兩片晶片的銅墊直接接合，間距可小於 10 微米。',
+    '液冷': '用冷卻液取代風扇散熱。AI 機櫃發熱太大，風扇已經不夠用。',
+    'PFLOPS': '每秒一千兆次浮點運算（10¹⁵）。',
+    'EF': 'ExaFLOPS：每秒百億億次運算（10¹⁸）。',
+    'Agent': '會自己規劃、使用工具、一步步完成任務的 AI。',
+  };
+  const keys = Object.keys(TERMS).sort((a, b) => b.length - a.length);
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(keys.map(k => /^[A-Za-z ]+$/.test(k) ? `(?<![A-Za-z])${esc(k)}(?![A-Za-z])` : esc(k)).join('|'));
+  const SKIP = 'h1,h2,h3,h4,h5,h6,button,svg,nav,code,.viewer,.side,#prodGrid,.term,.badge,.specs,summary,.lvl-badge,.stepper,.vendor-tabs,.filters,.term-pop,.foot,.hero-stack,.q b,.vc,.pk-h';
+  document.querySelectorAll('main > section.block, main > section.quick').forEach(sec => {
+    const used = new Set();
+    const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentElement.closest(SKIP) || !n.nodeValue.trim()) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      let text = node.nodeValue, frag = null, m, offset = 0;
+      const r = new RegExp(re.source, 'g');
+      while ((m = r.exec(text))) {
+        const k = keys.find(k => k === m[0]);
+        if (!k || used.has(k)) continue;
+        used.add(k); frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(text.slice(offset, m.index)));
+        const s = document.createElement('span'); s.className = 'term'; s.tabIndex = 0; s.dataset.t = k; s.textContent = m[0];
+        frag.appendChild(s); offset = m.index + m[0].length;
+      }
+      if (frag) { frag.appendChild(document.createTextNode(text.slice(offset))); node.replaceWith(frag); }
+    });
+  });
+  const pop = document.getElementById('termPop');
+  let cur = null;
+  const show = t => {
+    cur = t; const k = t.dataset.t;
+    pop.innerHTML = `<b>${k}</b>${TERMS[k]}`; pop.classList.add('on');
+    const r = t.getBoundingClientRect(), pw = Math.min(300, innerWidth - 24);
+    pop.style.width = pw + 'px';
+    pop.style.left = Math.max(12, Math.min(innerWidth - pw - 12, r.left + r.width / 2 - pw / 2)) + 'px';
+    const below = r.bottom + 10, h = pop.offsetHeight;
+    pop.style.top = (below + h > innerHeight - 8 ? r.top - h - 10 : below) + 'px';
+  };
+  const hide = () => { cur = null; pop.classList.remove('on'); };
+  document.addEventListener('mouseover', e => { const t = e.target.closest && e.target.closest('.term[data-t]'); if (t) show(t); else if (cur && !e.target.closest('.term-pop')) hide(); });
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.term[data-t]'); if (t) show(t); else if (!e.target.closest('.term-pop')) hide(); });
+  document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('.term[data-t]')) show(e.target); });
+  addEventListener('scroll', hide, { passive: true });
+  addEventListener('resize', hide);
+})();
+
+/* =========================================================
+ * 8. NAV: progress bar, active section, back-to-top
+ * ========================================================= */
+(function nav() {
+  const bar = document.getElementById('progress'), top = document.getElementById('toTop');
+  const links = [...document.querySelectorAll('#mainNav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  let lastIdx = -2;
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%';
+    top.classList.toggle('on', scrollY > 800);
+    let idx = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.35) idx = i; });
+    if (idx === lastIdx) return; lastIdx = idx;
+    links.forEach((a, i) => a.classList.toggle('on', i === idx));
+    const nv = document.getElementById('mainNav'); if (idx >= 0) nv.scrollTo({ left: links[idx].offsetLeft - 40, behavior: 'smooth' });
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
 })();

@@ -2,11 +2,12 @@
 
 互動式網站，解釋 AI 算力系統的三個層次：
 
-1. **運算架構** — CPU / GPU / TPU(ASIC) / 其他 AI 加速器的原理與主要產品
-2. **系統互連** — D2D（UCIe、NV-HBI）、C2C（NVLink-C2C、CXL）、Scale-up（NVLink、UALink、ICI）、Scale-out（InfiniBand、Ethernet / UEC）、Scale-across
-3. **三家願景 3D 拆解** — NVIDIA、AMD、Google 每家一個視圖，從最大的 POD 一路鑽到機櫃、托盤、封裝（3.5D、cHBM、CPO…），CPU 機櫃與 CPU 晶片都在其中
-4. **Agent 時代** — agent 迴圈、上下文記憶體分層、CPU 角色與其他缺口
-5. **未來技術詞彙** — 3.5D IC、CPO、QPU、cHBM、PIM、3D HBM、HBF、SoW…
+1. **運算架構** — CPU / GPU / TPU(ASIC) / 其他 AI 加速器的原理、AI 加速器 vs GPU 對照、主要產品
+2. **封裝** — 2D / 2.5D / 3D / 3.5D 剖面圖，以及台積電、Intel、三星、日月光、Amkor、長電、力成、記憶體廠等各家技術
+3. **系統互連** — D2D（UCIe、NV-HBI）、C2C（NVLink-C2C、CXL）、Scale-up（NVLink、UALink、ICI）、Scale-out（InfiniBand、Ethernet / UEC）、Scale-across
+4. **三家願景 3D 拆解** — NVIDIA、AMD、Google 每家一個視圖，從最大的 POD 一路鑽到機櫃、托盤、封裝（3.5D、cHBM、CPO…），CPU 機櫃與 CPU 晶片都在其中
+5. **Agent 時代** — agent 迴圈、上下文記憶體分層、CPU 角色與其他缺口
+6. **未來技術詞彙** — 3.5D IC、CPO、QPU、cHBM、PIM、3D HBM、HBF、SoW…
 
 純靜態 HTML / CSS / JS，無需建置。3D 視圖以 CSS 3D transforms 實作。
 
