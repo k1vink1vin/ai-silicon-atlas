@@ -356,3 +356,31 @@ body{font-size:16.5px;line-height:1.75}
 @media (max-width:1100px){.q-grid{grid-template-columns:repeat(3,1fr)}.pkg-grid{grid-template-columns:1fr 1fr}.trend{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.avg,.why{grid-template-columns:1fr}.q-grid{grid-template-columns:1fr 1fr}.trend{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.pkg-grid,.q-grid,.trend{grid-template-columns:1fr}.vchips{grid-template-columns:1fr 1fr}body{font-size:16px}}
+
+/* POD bill of materials */
+.bom{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--k);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.bom-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.bom-head h4{margin:0;font-size:19px}
+.bom-stat{display:flex;gap:8px}
+.bom-stat span{padding:4px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.bom-stat b{font-size:18px;color:var(--k);margin-right:2px}
+.bom .note{margin:8px 0 14px}
+.bom-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.rk{display:grid;grid-template-columns:1fr 54px;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.rk.main{border:2px solid var(--k)}
+.rk-h{display:flex;gap:10px;align-items:center}
+.rk-i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-weight:700;font-size:13px;flex:none}
+.rk-h b{display:block;font-size:16px;line-height:1.3}
+.rk-h small{color:var(--ink3);font-size:12.5px}
+.rk p{margin:8px 0 4px;font-size:14px;color:var(--ink2)}
+.rk-qty{font-size:12.5px;color:var(--ink3);margin-bottom:6px}
+.trays{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.trays li{display:grid;grid-template-columns:10px 62px 1fr;gap:8px;align-items:start;font-size:13.5px}
+.trays i{width:10px;height:10px;border-radius:2px;margin-top:6px}
+.trays .q{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 5px;text-align:center}
+.trays b{display:block;font-weight:700;color:var(--ink)}
+.trays small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.5}
+.rk-x{margin-top:8px;font-size:12.5px;color:var(--ink3);border-top:1px dashed var(--line);padding-top:6px}
+.elev{align-self:start;display:flex;flex-direction:column;gap:2px;padding:5px;border-radius:6px;background:#1f2937;border:2px solid #475569}
+.elev span{display:block;border-radius:1.5px}
+@media (max-width:520px){.bom-grid{grid-template-columns:1fr}.rk{grid-template-columns:1fr 44px}}

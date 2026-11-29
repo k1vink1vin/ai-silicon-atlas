@@ -361,7 +361,7 @@ const focusAt = (arr, i) => { arr[i].focus = true; return arr; };
 /* NVIDIA */
 const nvPod = {
   short: 'AI 工廠 POD', scale: 'GW 級 · 數十萬顆 GPU', title: 'NVIDIA AI 工廠（POD）', gap: 130,
-  intro: '最外層：一座 GW 級的 AI 工廠。上層是運算廳：GPU 機櫃負責「想」，旁邊一排純 CPU 機櫃負責 agent 的「做」（工具執行、程式沙盒、RL 環境）。下層把它們串起來：CPO 光學交換器、上下文記憶體儲存、跨資料中心網路，以及未來的量子處理器。點閃爍的機櫃往下拆。',
+  intro: '最外層：一座 GW 級的 AI 工廠。上層是運算廳：GPU 機櫃負責「想」，旁邊一排純 CPU 機櫃負責 agent 的「做」（工具執行、程式沙盒、RL 環境）。下層把它們串起來：CPO 光學交換器、上下文記憶體儲存、跨資料中心網路，以及未來的量子處理器。點閃爍的機櫃往下拆；POD 裡有哪幾種機櫃、每種機櫃有哪些托盤，請看視圖下方的「POD 組成清單」。',
   layers: [
     { n: '網路 · 上下文儲存 · 量子', tag: 'mix', desc: 'Scale-out 用 Spectrum-X 乙太網路或 Quantum InfiniBand，CPO 光學交換器 2026 起量產；Spectrum-XGS 把多座資料中心串成一座。BlueField-4 驅動的上下文記憶體儲存（CES 2026）讓 agent 的 KV cache 能跨 GPU、跨回合重用。NVQLink 把量子處理器 QPU 接到 GPU 超級電腦做即時糾錯。', specs: ['Spectrum-X / Quantum-X Photonics', 'BlueField-4 上下文儲存', 'Spectrum-XGS', 'NVQLink → QPU'],
       items: [B(10, 10, 440, 440, 4, C.floor, '', 'AI 工廠樓板'),
@@ -410,7 +410,7 @@ Object.assign(nvPackage, { short: 'GPU 封裝', scale: 'Rubin Ultra · 4 晶粒 
 /* AMD */
 const amdPod = {
   short: 'AI 叢集 POD', scale: 'GW 級 · OpenAI 6 GW 合作', title: 'AMD AI 叢集（POD）', gap: 130,
-  intro: '最外層：AMD 的開放式 AI 叢集。上層運算廳：Helios GPU 機櫃 + EPYC CPU 機櫃（AMD 是唯一 CPU 與 GPU 都頂級的公司，agent 推升 CPU 需求是雙重利多）。下層：UEC 乙太網路、CXL 記憶體池與儲存。點閃爍的機櫃往下拆。',
+  intro: '最外層：AMD 的開放式 AI 叢集。上層運算廳：Helios GPU 機櫃 + EPYC CPU 機櫃（AMD 是唯一 CPU 與 GPU 都頂級的公司，agent 推升 CPU 需求是雙重利多）。下層：UEC 乙太網路、CXL 記憶體池與儲存。點閃爍的機櫃往下拆；POD 裡有哪幾種機櫃、每種機櫃有哪些托盤，請看視圖下方的「POD 組成清單」。',
   layers: [
     { n: '網路 · 儲存 · 記憶體池', tag: 'mix', desc: '機櫃之間全部走標準乙太網路 + UEC 1.0 傳輸協定（封包噴灑、多路徑、硬體擁塞控制），效能對標 InfiniBand 但開放、多供應商。CXL 記憶體池放向量資料庫與 agent 上下文；Pensando Salina DPU 負責儲存與前端網路。AMD 也與 IBM 合作量子運算。', specs: ['UEC 1.0', 'CXL 記憶體池', 'Salina DPU', 'IBM 量子合作'],
       items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
@@ -457,7 +457,7 @@ Object.assign(amdPackage, { short: 'GPU 封裝（3.5D）', scale: 'MI450 · 432 
 /* GOOGLE */
 const ggPod = {
   short: '多 Pod 資料中心', scale: '數十萬顆 TPU', title: 'Google 多 Pod 資料中心', gap: 130,
-  intro: '最外層：Google 把整個資料中心當成一台電腦。上層是多個 TPU Superpod + Axion CPU 叢集（agent 沙盒、工具執行、資料前處理）；下層是 Jupiter 網路 + OCS 光路交換與 Colossus 儲存。Pathways / Multislice 讓一個訓練任務跨多個 Pod。點閃爍的 Pod 往下拆。',
+  intro: '最外層：Google 把整個資料中心當成一台電腦。上層是多個 TPU Superpod + Axion CPU 叢集（agent 沙盒、工具執行、資料前處理）；下層是 Jupiter 網路 + OCS 光路交換與 Colossus 儲存。Pathways / Multislice 讓一個訓練任務跨多個 Pod。點閃爍的 Pod 往下拆；POD 裡有哪幾種機櫃、每種機櫃有哪些托盤，請看視圖下方的「POD 組成清單」。',
   layers: [
     { n: 'Jupiter 網路 · 儲存 · 量子', tag: 'mix', desc: 'Jupiter 資料中心網路以 OCS（MEMS 光路交換）取代傳統 spine，可依工作負載重組拓撲；Colossus 分散式儲存放資料、檢索索引與 agent 長期記憶。Willow 量子晶片是更遠期的另一條運算路線。', specs: ['Jupiter + OCS', 'Colossus', 'Willow（願景）'],
       items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
@@ -753,7 +753,100 @@ playBtn.onclick = () => { if (playBtn.classList.contains('on')) { playTok++; set
 
 /* vendor tabs */
 const vt = $('#vendorTabs');
+/* ---------- POD bill of materials: rack types → tray types ---------- */
+const TRAY_C = { cmp: null, nvs: '#a855f7', ual: '#a855f7', pwr: '#eab308', mgmt: '#64748b', tor: '#64748b', cpu: '#3b82f6', host: '#14b8a6', sw: '#f59e0b', ocs: '#f59e0b', patch: '#94a3b8', sto: '#84cc16', srv: '#0ea5e9', cdu: '#38bdf8', bbu: '#ef4444', tpu: null };
+const POD_BOM = {
+  nv: { note: '以 GB300 NVL72 / Vera Rubin NVL144（Oberon 機櫃）為例。DGX SuperPOD 以 8 個 GPU 櫃（576 顆 GPU）為一個擴充單元，大型 AI 工廠可達上千櫃。',
+    racks: [
+      { n: 'GPU 運算櫃', sub: 'NVL72 / Vera Rubin NVL144', role: '主角：72 個 GPU 封裝用 NVLink 連成「一顆大 GPU」，負責訓練與推論。', qty: 'POD 裡最多',
+        slots: [['mgmt', 1], ['pwr', 4], ['cmp', 10], ['nvs', 9], ['cmp', 8], ['pwr', 4]],
+        trays: [['cmp', '×18', '運算托盤', '每片 2 顆 CPU（Grace / Vera）+ 4 顆 GPU，加 SuperNIC 與 DPU'], ['nvs', '×9', 'NVLink 交換托盤', '每片 2 顆 NVLink Switch 晶片，把 72 顆 GPU 全部互連'], ['pwr', '約 6–8', '電源 shelf', '把設施電力轉成機櫃用電（Kyber 世代改 800V 直流）'], ['mgmt', '×1–2', '管理交換器', '帶外管理網路（監控、開關機）']],
+        extra: '不是托盤但很重要：背後的 NVLink 銅纜背板（約 5,000 條線）、液冷歧管。' },
+      { n: 'CPU 機櫃', sub: 'Vera / Grace / x86', role: 'Agent 的「手」：工具執行、程式沙盒、RL 環境、資料前處理。', qty: '依 agent / RL 負載而定，比例上升中',
+        slots: [['tor', 2], ['cpu', 16], ['pwr', 2]],
+        trays: [['cpu', '數十台', 'CPU 伺服器（1U / 2U）', '每台 1–2 顆 CPU + 大量記憶體'], ['tor', '×1–2', '機櫃頂交換器（ToR）', '連到資料中心網路'], ['pwr', '×2', '電源', '']] },
+      { n: 'Scale-out 網路櫃', sub: 'Leaf / Spine', role: '把幾百到上千個 GPU 櫃連在一起的交換器。', qty: '每一群 GPU 櫃一組',
+        slots: [['sw', 10], ['patch', 6], ['pwr', 2]],
+        trays: [['sw', '多台', '交換器', 'Quantum-X800 InfiniBand 或 Spectrum-X 乙太網路（2026 起有 CPO 光學版）'], ['patch', '多個', '光纖配線架', '整理成千上萬條光纖'], ['pwr', '×2', '電源', '']] },
+      { n: '儲存櫃', sub: '含上下文記憶體儲存', role: '放訓練資料、模型檢查點，以及 agent 的 KV cache（上下文）。', qty: '數櫃到數十櫃',
+        slots: [['tor', 2], ['sto', 14], ['pwr', 2]],
+        trays: [['sto', '多台', '儲存節點', 'NVMe 快閃；BlueField-4 驅動上下文記憶體儲存'], ['tor', '×1–2', 'ToR 交換器', ''], ['pwr', '×2', '電源', '']] },
+      { n: '管理 / 控制櫃', sub: 'Control plane', role: '整座 POD 的「大腦中樞」：排程、監控、網路管理。', qty: '少數幾櫃',
+        slots: [['tor', 2], ['srv', 8], ['pwr', 2]],
+        trays: [['srv', '數台', '管理伺服器', '跑 Mission Control / Base Command、UFM 網路管理'], ['tor', '×2', '管理 / 帶外交換器', ''], ['pwr', '×2', '電源', '']] },
+      { n: '基礎設施櫃', sub: '冷卻 · 電力', role: '讓 GPU 櫃活下去：冷卻液分配、電力備援。', qty: '每排機櫃都需要',
+        slots: [['cdu', 6], ['bbu', 4], ['pwr', 4]],
+        trays: [['cdu', '×1 套', 'CDU 冷卻分配單元', '把冷卻液送進每個 GPU 櫃'], ['bbu', '多組', '電池備援 BBU', '應付瞬間斷電與功率尖峰'], ['pwr', '—', '電源側櫃', 'Kyber 世代的 800V 直流電源']] },
+    ] },
+  amd: { note: '以 2026 年 Helios（MI450）為例。Helios 部分托盤數量官方未完整公布，以下以公開資訊與一般 AI 叢集架構示意。',
+    racks: [
+      { n: 'GPU 運算櫃', sub: 'Helios（OCP 雙寬）', role: '72 顆 MI450 用 UALink 連成一個 scale-up 網域。', qty: 'POD 裡最多',
+        slots: [['mgmt', 1], ['pwr', 2], ['cmp', 9], ['ual', 4], ['cmp', 9], ['pwr', 2]],
+        trays: [['cmp', '×18', '運算托盤', '每片 1 顆 EPYC Venice + 4 顆 MI450 + Pensando Vulcano NIC'], ['ual', '數片（未公布）', 'UALink 交換托盤', '先以 UALink over Ethernet 方式運作'], ['pwr', '多片', '電源 shelf', ''], ['mgmt', '×1–2', '管理交換器', '']],
+        extra: '雙寬機櫃：運算托盤分左右兩疊；全液冷。' },
+      { n: 'CPU 機櫃', sub: 'EPYC Venice', role: 'Agent 沙盒、工具執行、RL 環境。', qty: '依負載而定',
+        slots: [['tor', 2], ['cpu', 16], ['pwr', 2]],
+        trays: [['cpu', '數十台', 'EPYC 伺服器', '最高 256 核 / 顆'], ['tor', '×1–2', 'ToR 交換器', ''], ['pwr', '×2', '電源', '']] },
+      { n: 'UEC 網路櫃', sub: 'Leaf / Spine', role: '標準乙太網路 + UEC 協定，把 Helios 櫃連起來。', qty: '每一群 GPU 櫃一組',
+        slots: [['sw', 10], ['patch', 6], ['pwr', 2]],
+        trays: [['sw', '多台', '乙太網路交換器', 'Broadcom Tomahawk 6 等多家供應'], ['patch', '多個', '光纖配線架', ''], ['pwr', '×2', '電源', '']] },
+      { n: '儲存櫃', sub: 'Salina DPU', role: '資料、檢查點、向量資料庫；CXL 記憶體池是下一步。', qty: '數櫃到數十櫃',
+        slots: [['tor', 2], ['sto', 14], ['pwr', 2]],
+        trays: [['sto', '多台', '儲存節點', 'Pensando Salina DPU 卸載儲存與前端網路'], ['tor', '×1–2', 'ToR 交換器', ''], ['pwr', '×2', '電源', '']] },
+      { n: '管理 / 控制櫃', sub: 'Control plane', role: '排程、監控、叢集管理（ROCm 生態工具）。', qty: '少數幾櫃',
+        slots: [['tor', 2], ['srv', 8], ['pwr', 2]],
+        trays: [['srv', '數台', '管理伺服器', ''], ['tor', '×2', '管理交換器', ''], ['pwr', '×2', '電源', '']] },
+      { n: '基礎設施櫃', sub: '冷卻 · 電力', role: '冷卻液分配與電力備援。', qty: '每排機櫃都需要',
+        slots: [['cdu', 6], ['bbu', 4], ['pwr', 4]],
+        trays: [['cdu', '×1 套', 'CDU 冷卻分配單元', ''], ['bbu', '多組', '電池備援 BBU', ''], ['pwr', '—', '配電', '']] },
+    ] },
+  gg: { note: '以 Ironwood Superpod（144 個 TPU 櫃、9,216 顆 TPU）為例；TPU 托盤與主機的配置參考 TPU v4 / v5p 公開架構。',
+    racks: [
+      { n: 'TPU 機櫃', sub: '4×4×4 立方', role: '64 顆 TPU 用銅線 ICI 直接連成立方體，不需要交換晶片。', qty: '144 櫃 / Superpod',
+        slots: [['tor', 1], ['host', 4], ['tpu', 8], ['host', 4], ['tpu', 8], ['pwr', 2]],
+        trays: [['tpu', '×16', 'TPU 托盤', '每片 4 顆 TPU，液冷'], ['host', '×16', '主機伺服器', 'Axion / x86 CPU，每台管理 4 顆 TPU、餵資料'], ['tor', '×1', 'ToR 交換器', '主機連到 Jupiter 資料中心網路'], ['pwr', '多片', '電源', '']],
+        extra: '立方體外表面的 ICI 光纖接到 OCS 機櫃。' },
+      { n: 'OCS 光路交換櫃', sub: 'Palomar', role: '用微鏡把 144 個立方體連成一個 Superpod，可隨時重組。', qty: '數十台 OCS',
+        slots: [['ocs', 8], ['patch', 8], ['pwr', 2]],
+        trays: [['ocs', '多台', 'OCS 光路交換器', 'MEMS 微鏡，不做光電轉換'], ['patch', '多個', '光纖配線架', ''], ['pwr', '×2', '電源', '']] },
+      { n: 'Axion CPU 機櫃', sub: 'Agent / 一般運算', role: 'Gemini 工具呼叫、程式沙盒、資料前處理。', qty: '依負載而定',
+        slots: [['tor', 2], ['cpu', 16], ['pwr', 2]],
+        trays: [['cpu', '數十台', 'Axion 伺服器', '搭 Titanium 卸載卡'], ['tor', '×1–2', 'ToR 交換器', ''], ['pwr', '×2', '電源', '']] },
+      { n: 'Jupiter 網路櫃', sub: '資料中心網路', role: '連接主機、儲存與其他 Pod（Multislice）。', qty: '每個區塊一組',
+        slots: [['sw', 10], ['ocs', 4], ['pwr', 2]],
+        trays: [['sw', '多台', 'Jupiter 交換器', 'Google 自研'], ['ocs', '多台', 'OCS（取代傳統 spine）', ''], ['pwr', '×2', '電源', '']] },
+      { n: '儲存櫃', sub: 'Colossus', role: '資料、檢查點、檢索索引、agent 長期記憶。', qty: '數十櫃',
+        slots: [['tor', 2], ['sto', 14], ['pwr', 2]],
+        trays: [['sto', '多台', '儲存節點', ''], ['tor', '×1–2', 'ToR 交換器', ''], ['pwr', '×2', '電源', '']] },
+      { n: '基礎設施櫃', sub: '冷卻 · 電力', role: 'Google 自研液冷 CDU（已開源給 OCP），以及電力備援。', qty: '每排機櫃都需要',
+        slots: [['cdu', 6], ['bbu', 4], ['pwr', 4]],
+        trays: [['cdu', '×1 套', 'CDU 冷卻分配單元', ''], ['bbu', '多組', '電池備援', ''], ['pwr', '—', '配電', '']] },
+    ] },
+};
+function drawBom() {
+  const bom = POD_BOM[vendor.id], box = $('#podBom');
+  const col = t => TRAY_C[t] || vendor.k;
+  const nTray = new Set(bom.racks.flatMap(r => r.trays.map(t => t[2]))).size;
+  box.style.setProperty('--k', vendor.k);
+  box.innerHTML = `<div class="bom-head"><h4>一個 ${vendor.n} POD 裡有什麼？</h4>
+    <div class="bom-stat"><span><b>${bom.racks.length}</b> 種機櫃</span><span><b>${nTray}</b> 種托盤 / 設備</span></div></div>
+    <p class="note">${bom.note}右邊是每種機櫃的「正面圖」示意：由上到下，每一格是一片托盤（tray）。</p>
+    <div class="bom-grid">${bom.racks.map((r, i) => {
+      const total = r.slots.reduce((a, s) => a + s[1], 0);
+      return `<article class="rk ${i === 0 ? 'main' : ''}">
+        <div class="rk-body">
+          <div class="rk-h"><span class="rk-i">${i + 1}</span><div><b>${r.n}</b><small>${r.sub}</small></div></div>
+          <p>${r.role}</p>
+          <div class="rk-qty">數量：${r.qty}</div>
+          <ul class="trays">${r.trays.map(t => `<li><i style="background:${col(t[0])}"></i><span class="q">${t[1]}</span><span><b>${t[2]}</b>${t[3] ? `<small>${t[3]}</small>` : ''}</span></li>`).join('')}</ul>
+          ${r.extra ? `<div class="rk-x">${r.extra}</div>` : ''}
+        </div>
+        <div class="elev" aria-label="${r.n} 機櫃正面示意">${r.slots.map(s => Array.from({ length: s[1] }, () => `<span style="background:${col(s[0])};height:${Math.max(4, Math.min(12, 220 / total)) - 2}px"></span>`).join('')).join('')}</div>
+      </article>`;
+    }).join('')}</div>`;
+}
 function drawVendorInfo() {
+  drawBom();
   $('#roadmap').innerHTML = `<h4>${vendor.n} 路線圖</h4><ul class="tl" style="--k:${vendor.k}">${vendor.road.map(r => `<li class="${r[3] ? 'f' : ''}"><span class="y">${r[0]}</span><span><b>${r[1]}</b>${r[2]}</span></li>`).join('')}</ul>`;
   $('#strategy').innerHTML = `<h4>${vendor.n} 的終極願景</h4><ul>${vendor.strat.map(s => `<li>${s}</li>`).join('')}</ul>`;
 }
