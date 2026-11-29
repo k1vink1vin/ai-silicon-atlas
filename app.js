@@ -307,36 +307,6 @@ const nvPackage = {
       items: [...at([60, 200, 340], [14], 60, 22, 8, C.opt, 'CPO', '光引擎（願景）：NVLink / 網路直接出光', F), ...at([60, 200, 340], [424], 60, 22, 8, C.opt, 'CPO', '光引擎（願景）', F)] },
   ] };
 
-const nvSystem = {
-  title: 'NVIDIA：從托盤到 AI 工廠', gap: 120,
-  intro: 'NVIDIA 的願景是「AI 工廠」：自己做 CPU、GPU、DPU、NIC、交換器、機櫃參考設計與 CUDA 軟體，一路賣到 GW 級資料中心。由下往上：工廠 → 機櫃 → NVLink 交換 → 運算托盤。',
-  layers: [
-    { n: 'AI 工廠 / SuperPOD', tag: 'mix', desc: '數百到數萬個機櫃組成 AI 工廠。機櫃之間用 Spectrum-X 乙太網路或 Quantum InfiniBand 做 scale-out（CPO 光學交換器 2026 起量產）；Spectrum-XGS 把多座資料中心串成一座；BlueField-4 管儲存與 KV cache；NVQLink 把量子處理器 QPU 接到 GPU 超級電腦做即時量子糾錯。', specs: ['GW 級', 'Spectrum-X / Quantum-X Photonics', 'Spectrum-XGS', 'NVQLink → QPU'],
-      items: [B(10, 10, 440, 440, 4, C.floor, '', 'AI 工廠樓板'), ...grid(30, 40, 7, 4, 40, 48, 12, 22, 34, C.nv, 'NVL', 'Vera Rubin / Kyber 機櫃'),
-        B(400, 40, 36, 120, 30, C.opt, 'CPO', 'Spectrum-X / Quantum-X Photonics CPO 交換器'), B(400, 180, 36, 120, 30, C.opt, 'CPO', 'Spectrum-X / Quantum-X Photonics CPO 交換器'),
-        B(30, 330, 120, 90, 24, C.dpu, 'BlueField-4 儲存', 'BlueField-4 DPU 驅動的儲存 / KV-cache 層'),
-        B(170, 330, 110, 90, 24, '#be185d', 'Spectrum-XGS', 'Spectrum-XGS：跨資料中心 scale-across'),
-        B(300, 330, 130, 90, 30, '#ec4899', 'QPU', 'NVQLink + CUDA-Q：把量子處理器接上 GPU（願景）', F)] },
-    { n: 'Kyber 機櫃 · Rubin Ultra NVL576', tag: 'future', desc: '2027 年的 Kyber 機櫃：運算刀片改成垂直插入，4 個「艙」共 144 個 GPU 封裝（576 顆 GPU 晶粒），以 PCB 中背板取代 NVL72 背後約 5,000 條銅纜；單櫃約 600 kW，改用 800V 直流供電。目前量產的是 Oberon 機櫃（GB200/GB300 NVL72、Vera Rubin NVL144）。', specs: ['576 GPU 晶粒', '~600 kW', '800V HVDC', '~15 EF FP4'],
-      items: [B(50, 120, 360, 230, 6, C.rack, '', 'Kyber 機櫃底座'),
-        ...[0, 1, 2, 3].flatMap(cn => grid(62 + cn * 86, 135, 9, 1, 5, 110, 3.5, 0, 72, C.nv, '', `運算艙 ${cn + 1}：垂直插入的運算刀片`, F)),
-        B(60, 252, 342, 8, 72, C.light, '', 'PCB 中背板：取代銅纜的 NVLink 走線', F),
-        ...grid(62, 268, 4, 1, 78, 70, 8, 0, 50, C.sw, 'NVLink Sw', 'NVLink 交換刀片', F),
-        B(418, 120, 32, 230, 80, C.pwr, '800V', '800V HVDC 供電側櫃', F), B(10, 120, 32, 230, 60, C.cool, 'CDU', '液冷分配單元 CDU')] },
-    { n: 'NVLink Switch 托盤', tag: 'mix', desc: 'NVLink 是 NVIDIA 的 scale-up 網路：機櫃內每顆 GPU 以 NVLink 連到 NVSwitch，所有 GPU 共享記憶體位址，像一顆巨大 GPU。NVLink 5 每 GPU 1.8 TB/s（NVL72 合計 130 TB/s）；NVLink 6 加倍到 3.6 TB/s（NVL144 合計 260 TB/s）。NVLink Fusion 讓第三方 CPU / ASIC 也能接上。', specs: ['NVLink 6: 3.6 TB/s / GPU', 'NVL144: 260 TB/s', 'NVLink Fusion'],
-      items: [B(40, 120, 380, 220, 5, '#334155', '', 'NVLink Switch 托盤'), B(110, 170, 90, 90, 12, C.sw, 'NVSwitch', 'NVLink Switch ASIC'), B(260, 170, 90, 90, 12, C.sw, 'NVSwitch', 'NVLink Switch ASIC'),
-        ...grid(56, 300, 12, 1, 22, 28, 7, 0, 16, C.light, '', 'NVLink 纜線匣連接器（往機櫃背板）')] },
-    { n: 'Vera Rubin 運算托盤', tag: 'now', desc: 'Vera Rubin NVL144（2026 下半年）每個運算托盤：2 顆 Vera CPU（88 核自研 Arm）+ 4 顆 Rubin GPU，CPU↔GPU 走 NVLink-C2C；8 張 ConnectX-9 1.6T SuperNIC 做 scale-out，BlueField-4 DPU 管儲存與安全。延伸方向：搭配 Rubin CPX（GDDR7，專做長上下文 prefill），以及 HBF 這類大容量記憶體層。', specs: ['2× Vera + 4× Rubin', 'ConnectX-9 1.6T ×8', 'BlueField-4', '全液冷'],
-      items: [B(30, 80, 400, 300, 5, '#334155', '', '運算托盤 PCB'),
-        ...at([60, 160, 260, 340], [120], 80, 80, 12, C.nv, 'Rubin', 'Rubin GPU（HBM4 288 GB）').slice(0, 4).map((b, i) => Object.assign(b, { x: [50, 140, 250, 340][i] })),
-        B(80, 225, 70, 60, 9, C.cpu, 'Vera', 'Vera CPU：88 核 Olympus，NVLink-C2C 連 GPU'), B(300, 225, 70, 60, 9, C.cpu, 'Vera', 'Vera CPU'),
-        B(160, 225, 30, 60, 5, '#64748b', '', 'SOCAMM LPDDR5X 記憶體模組'), B(260, 225, 30, 60, 5, '#64748b', '', 'SOCAMM LPDDR5X 記憶體模組'),
-        ...grid(45, 340, 8, 1, 34, 26, 12, 0, 8, C.nic, 'CX9', 'ConnectX-9 1.6T SuperNIC'),
-        B(200, 225, 50, 60, 9, C.dpu, 'BF-4', 'BlueField-4 DPU'),
-        ...grid(50, 88, 4, 1, 80, 16, 12, 0, 14, C.sw, '', 'NVLink 連接器（往 NVSwitch 托盤）'),
-        B(385, 225, 40, 40, 8, '#f97316', 'CPX', 'Rubin CPX：GDDR7 的 prefill 加速器（可選）', F), B(385, 275, 40, 40, 8, '#06b6d4', 'HBF', 'HBF 高頻寬快閃：容量型記憶體層（願景）', F)] },
-  ] };
-
 /* ---------- AMD ---------- */
 const A_HX = [40, 84, 336, 380], A_HY = [55, 175, 295];
 const A_IOD = [[130, 50], [130, 232]];
@@ -359,32 +329,6 @@ const amdPackage = {
       items: A_XCD.map(([x, y]) => B(x + 10, y + 10, 72, 60, 5, C.sram, 'SRAM', '3D 堆疊 SRAM（願景）', F)) },
     { n: 'CPO 光學（Enosemi）', tag: 'future', z0: 10, desc: 'AMD 2025 年收購矽光子新創 Enosemi，布局共同封裝光學；未來 UALink / UEC 鏈路可以直接從封裝出光。', specs: ['收購 Enosemi', 'UALink / UEC 出光'],
       items: [...at([80, 200, 320], [14], 60, 22, 8, C.opt, 'CPO', '光引擎（願景）', F), ...at([80, 200, 320], [424], 60, 22, 8, C.opt, 'CPO', '光引擎（願景）', F)] },
-  ] };
-
-const amdSystem = {
-  title: 'AMD：Helios 與開放生態', gap: 120,
-  intro: 'AMD 的願景是「開放」：GPU（Instinct）+ CPU（EPYC）+ NIC/DPU（Pensando）+ 機櫃（ZT Systems）全套供應，但每一層都用開放標準——UALink、UEC 乙太網路、OCP 機櫃、ROCm 開源軟體。',
-  layers: [
-    { n: 'AI 叢集（UEC 乙太網路）', tag: 'mix', desc: '機櫃之間全部走標準乙太網路 + UEC 1.0 傳輸協定：封包噴灑、多路徑、硬體擁塞控制，目標是效能對標 InfiniBand 但保持開放、多供應商。OpenAI（6 GW 合作）、Oracle、Meta 等是 MI450 / Helios 早期客戶。AMD 也與 IBM 合作「以量子為中心的超級運算」。', specs: ['UEC 1.0', 'Vulcano 800G', 'OpenAI 6 GW', 'IBM 量子合作'],
-      items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'), ...grid(30, 40, 6, 4, 50, 46, 10, 22, 34, C.amd, 'Helios', 'Helios 機櫃'),
-        B(400, 40, 36, 260, 30, C.opt, 'UEC', 'UEC 乙太網路 scale-out 交換器（Broadcom Tomahawk 6 等）'),
-        B(30, 330, 120, 90, 24, C.dpu, 'Salina DPU', 'Pensando Salina DPU：前端網路與儲存'),
-        B(170, 330, 120, 90, 40, '#fb7185', 'MI500 櫃', 'MI500 機櫃（2027 路線圖）', F), B(310, 330, 120, 90, 30, '#ec4899', 'QPU', 'IBM 量子處理器協作（願景）', F)] },
-    { n: 'Helios 機櫃 · 72× MI450', tag: 'mix', desc: '2026 年 AMD 第一個整櫃方案 Helios（OCP Open Rack Wide 雙寬機櫃；機櫃設計能力來自收購 ZT Systems）：72 顆 MI450 GPU、31 TB HBM4、FP4 約 2.9 EF、scale-up 總頻寬 260 TB/s，全液冷。', specs: ['72 GPU', '31 TB HBM4', '~2.9 EF FP4', '260 TB/s scale-up'],
-      items: [B(40, 120, 380, 220, 6, C.rack, '', 'Helios 雙寬機櫃底座'),
-        ...Array.from({ length: 9 }, (_, i) => B(55, 140, 150, 170, 6, C.amd, i === 8 ? '運算托盤' : '', '運算托盤（1 CPU + 4 GPU）', { z: 6 + i * 9 })),
-        ...Array.from({ length: 6 }, (_, i) => B(214, 140, 32, 170, 9, C.sw, i === 5 ? 'Sw' : '', 'UALink（over Ethernet）scale-up 交換托盤', { z: 6 + i * 13 })),
-        ...Array.from({ length: 9 }, (_, i) => B(255, 140, 150, 170, 6, C.amd, i === 8 ? '運算托盤' : '', '運算托盤（1 CPU + 4 GPU）', { z: 6 + i * 9 })),
-        B(55, 318, 350, 16, 14, C.cool, '', '液冷歧管'), B(55, 140, 350, 170, 6, C.pwr, '電源層', '電源 shelf', { z: 92 })] },
-    { n: 'UALink Scale-up 交換', tag: 'mix', desc: 'Helios 用「UALink over Ethernet」（UALoE）：GPU 端說 UALink 協定，先跑在乙太網路交換晶片上；等原生 UALink 交換器（Astera Labs、Marvell 等）成熟再切換。UALink 1.0 支援記憶體語意、單網域最多 1,024 顆加速器、每通道 200 Gb/s。', specs: ['UALink 1.0', '200G / lane', '≤1,024 加速器', 'UALoE'],
-      items: [B(40, 120, 380, 220, 5, '#334155', '', '交換托盤'), B(110, 170, 90, 90, 12, C.sw, 'UALink', 'UALink / 乙太網路交換晶片'), B(260, 170, 90, 90, 12, C.sw, 'UALink', 'UALink / 乙太網路交換晶片'),
-        ...grid(56, 300, 12, 1, 22, 28, 7, 0, 16, C.light, '', '前面板 / 背板連接器')] },
-    { n: 'Helios 運算托盤', tag: 'now', desc: '每個托盤：1 顆 EPYC「Venice」（Zen 6、2nm、最高 256 核）+ 4 顆 MI450 GPU + Pensando「Vulcano」800G AI NIC（同時支援 UEC 與 UALink）。CPU 與 GPU 之間走 PCIe 6 / Infinity Fabric。', specs: ['1× Venice + 4× MI450', 'Vulcano 800G', 'PCIe 6'],
-      items: [B(30, 80, 400, 300, 5, '#334155', '', '運算托盤 PCB'),
-        ...[50, 145, 250, 345].map(x => B(x, 115, 80, 85, 12, C.amd, 'MI450', 'Instinct MI450：432 GB HBM4')),
-        B(180, 225, 100, 70, 9, C.cpu, 'Venice', 'EPYC Venice（Zen 6）主控 CPU'),
-        ...[50, 145, 250, 345].map(x => B(x, 320, 80, 30, 8, C.nic, 'Vulcano', 'Pensando Vulcano 800G AI NIC（UEC）')),
-        ...grid(50, 88, 4, 1, 80, 16, 15, 0, 14, C.sw, '', 'UALink 連接器'), B(60, 225, 90, 70, 6, '#64748b', 'DDR5', 'CPU 記憶體')] },
   ] };
 
 /* ---------- GOOGLE ---------- */
@@ -411,123 +355,159 @@ const ggPackage = {
         ...at([70, 330], [412], 60, 26, 8, '#94a3b8', 'ICI', 'ICI SerDes（電）'), ...at([200], [412], 60, 26, 8, C.opt, 'CPO', '光學 ICI（願景）', F)] },
   ] };
 
-const ggSystem = {
-  title: 'Google：從 TPU 托盤到多 Pod', gap: 125,
-  intro: 'Google 的願景是「整個資料中心是一台電腦」：TPU、主機 CPU（Axion）、網路（Jupiter + OCS）、液冷、編譯器（XLA）與模型（Gemini）一起協同設計。2025 起 TPU 也開始對外大規模供應（如 Anthropic 最高 100 萬顆 TPU 的合作）。',
+/* ---------- LEVELS: POD → 機櫃 → 托盤 → 封裝 ---------- */
+const focusAt = (arr, i) => { arr[i].focus = true; return arr; };
+
+/* NVIDIA */
+const nvPod = {
+  short: 'AI 工廠 POD', scale: 'GW 級 · 數十萬顆 GPU', title: 'NVIDIA AI 工廠（POD）', gap: 130,
+  intro: '最外層：一座 GW 級的 AI 工廠。上層是運算廳：GPU 機櫃負責「想」，旁邊一排純 CPU 機櫃負責 agent 的「做」（工具執行、程式沙盒、RL 環境）。下層把它們串起來：CPO 光學交換器、上下文記憶體儲存、跨資料中心網路，以及未來的量子處理器。點閃爍的機櫃往下拆。',
   layers: [
-    { n: 'Jupiter 網路 / 多 Pod', tag: 'mix', desc: 'Google 用 Jupiter 資料中心網路 + OCS 光路交換連接多個 Pod，Pathways / Multislice 讓單一訓練任務擴展到數十萬顆 TPU。主機 CPU 逐步換成自研 Arm「Axion」。Google Quantum AI 的 Willow 量子晶片則是更遠期的另一條運算路線。', specs: ['Jupiter DCN', 'OCS', 'Multislice', 'Axion'],
-      items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
-        ...at([30, 240], [30, 200], 190, 150, 18, C.gg, 'TPU Pod', 'Ironwood Superpod（9,216 TPU）'),
-        B(30, 364, 300, 24, 26, C.opt, 'Jupiter + OCS', 'Jupiter 資料中心網路 + 光路交換'),
-        B(30, 396, 300, 40, 20, C.cpu, 'Axion 主機', 'Axion Arm CPU 主機'),
-        B(345, 364, 90, 72, 30, '#ec4899', 'Willow QPU', 'Google Quantum AI：Willow 量子晶片（遠期願景）', F)] },
-    { n: 'Ironwood Superpod · 9,216 TPU', tag: 'now', desc: '144 個機櫃 × 64 顆 = 9,216 顆 TPU 組成一個 Superpod：FP8 42.5 EF、1.77 PB 共享 HBM。機櫃之間的 ICI 透過 OCS（MEMS 微鏡光路交換器）連接——可動態重組拓撲、繞過故障機櫃，並可切成不同大小的 slice 給不同客戶。', specs: ['9,216 TPU', '42.5 EF FP8', '1.77 PB HBM', 'OCS'],
-      items: [B(30, 30, 400, 400, 4, '#1e293b', '', 'Superpod'),
-        ...grid(60, 60, 12, 12, 24, 24, 4, 4, 18, C.gg, '', 'TPU 機櫃（64 顆）'),
-        ...grid(60, 36, 6, 1, 52, 16, 4, 0, 26, C.opt, '', 'OCS 光路交換器'), ...grid(60, 408, 6, 1, 52, 16, 4, 0, 26, C.opt, '', 'OCS 光路交換器')] },
-    { n: 'TPU 機櫃 · 4×4×4 立方', tag: 'now', desc: '一個機櫃 64 顆 TPU，排成 4×4×4 立方體：立方體內部用銅線 ICI 直連（每顆與 6 個鄰居相連），立方體的 6 個面再用光纖接到 OCS，組成更大的 3D Torus。這就是 TPU 不需要 NVSwitch 的原因。', specs: ['64 TPU', '銅線 ICI', '6 個鄰居', '3D Torus'],
-      items: [B(110, 110, 240, 240, 4, C.rack, '', '機櫃底座'),
-        ...[0, 1, 2, 3].flatMap(t => grid(122, 122, 4, 4, 42, 42, 12, 12, 14, C.gg, t === 3 ? 'TPU' : '', `TPU（第 ${t + 1} 層）`, { z: 4 + t * 24 })),
-        B(360, 110, 26, 240, 90, C.opt, '', '往 OCS 的光纖（立方體的面）'), B(110, 360, 240, 26, 90, C.opt, '', '往 OCS 的光纖（立方體的面）')] },
-    { n: 'TPU 托盤', tag: 'now', desc: '一個托盤 4 顆 TPU，液冷冷板；主機 CPU（Axion 或 x86）透過 PCIe 管理，TPU 之間的資料不經過 CPU，直接走 ICI。', specs: ['4 TPU / 托盤', '液冷', 'PCIe → 主機'],
-      items: [B(40, 80, 380, 300, 5, '#334155', '', '托盤 PCB'), ...at([80, 250], [110, 230], 110, 100, 12, C.gg, 'Ironwood', 'Ironwood TPU'),
-        ...grid(60, 344, 6, 1, 48, 22, 10, 0, 10, C.opt, 'ICI', 'ICI 連接埠（銅 / 光）'), B(380, 120, 30, 200, 8, C.cpu, 'Host', 'PCIe 往主機 CPU'),
-        B(60, 90, 340, 10, 18, C.cool, '', '液冷管路')] },
+    { n: '網路 · 上下文儲存 · 量子', tag: 'mix', desc: 'Scale-out 用 Spectrum-X 乙太網路或 Quantum InfiniBand，CPO 光學交換器 2026 起量產；Spectrum-XGS 把多座資料中心串成一座。BlueField-4 驅動的上下文記憶體儲存（CES 2026）讓 agent 的 KV cache 能跨 GPU、跨回合重用。NVQLink 把量子處理器 QPU 接到 GPU 超級電腦做即時糾錯。', specs: ['Spectrum-X / Quantum-X Photonics', 'BlueField-4 上下文儲存', 'Spectrum-XGS', 'NVQLink → QPU'],
+      items: [B(10, 10, 440, 440, 4, C.floor, '', 'AI 工廠樓板'),
+        ...grid(30, 30, 8, 1, 42, 40, 8, 0, 30, C.opt, 'CPO', 'Spectrum-X / Quantum-X Photonics CPO 交換器'),
+        ...grid(30, 300, 5, 1, 54, 130, 8, 0, 28, C.dpu, 'KV', 'BlueField-4 上下文記憶體儲存：KV cache 共享層'),
+        B(345, 300, 90, 60, 24, '#be185d', 'XGS', 'Spectrum-XGS：跨資料中心 scale-across'),
+        B(345, 375, 90, 55, 30, '#ec4899', 'QPU', 'NVQLink + CUDA-Q：量子處理器（願景）', F)] },
+    { n: '運算廳：GPU 機櫃 + CPU 機櫃', tag: 'mix', desc: 'GPU 機櫃（今天是 Vera Rubin NVL144，2027 年起是 Kyber NVL576）負責訓練與推論。旁邊的純 CPU Vera 機櫃負責 agent 的工具執行、程式沙盒、瀏覽器與 RL 環境；GPU 若要等 CPU 就是在燒錢，所以 CPU:GPU 比例正在上升（Meta 已大規模部署只有 Grace 的機櫃）。', specs: ['GPU 機櫃 = 想', 'CPU 機櫃 = 做', 'CPU:GPU 比例上升'],
+      items: [...focusAt(grid(30, 90, 8, 3, 42, 52, 8, 18, 44, C.nv, 'NVL', 'GPU 機櫃（Vera Rubin NVL144 → Kyber NVL576）'), 11),
+        ...grid(30, 300, 8, 1, 42, 40, 8, 0, 40, C.cpu, 'Vera', '純 CPU Vera 機櫃：agent 工具執行、沙盒、RL 環境')] },
   ] };
 
-/* ---------- AGENT LAYER (CPU + memory) ---------- */
-const tallRack = (x, y, w, d, n, c, label, tip, step = 9, th = 6) =>
-  Array.from({ length: n }, (_, i) => B(x, y, w, d, th, c, i === n - 1 ? label : '', tip, { z: 4 + i * step }));
-
-const nvAgent = {
-  title: 'NVIDIA：Agent 時代的 CPU 與上下文記憶體', gap: 115,
-  intro: 'Agent 不是只有 GPU 在「想」：每一步都要 CPU 去執行工具、跑程式沙盒、查資料庫，還要把越來越長的上下文（KV cache）存起來重複使用。NVIDIA 的答案：Vera CPU 可以單獨成櫃、CPU 與 GPU 用 NVLink-C2C 共享記憶體、BlueField-4 驅動的上下文記憶體儲存層。',
+const nvRack = {
+  short: '機櫃', scale: 'Kyber NVL576 · 576 GPU 晶粒 · ~600 kW', title: 'Kyber 機櫃 · Rubin Ultra NVL576（2027）', gap: 85, packed: true,
+  intro: '鑽進一個機櫃。2027 年的 Kyber：運算刀片垂直插入 4 個艙，共 144 個 GPU 封裝（576 顆 GPU 晶粒），中背板 PCB 取代 NVL72 背後約 5,000 條銅纜；單櫃約 600 kW，改用 800V 直流。目前量產的是 Oberon 機櫃（GB300 NVL72、Vera Rubin NVL144）。',
   layers: [
-    { n: '上下文記憶體儲存層', tag: 'mix', desc: 'CES 2026 發表的 Inference Context Memory Storage：由 BlueField-4 驅動的儲存節點，把 KV cache 從 GPU HBM 卸載到整個 Pod 共享的快閃層。Agent 多輪對話、多次工具呼叫累積下來的上下文可以跨 GPU、跨回合重複使用，不必每次重算 prefill。HBF（高頻寬快閃）未來可能讓這一層更快。', specs: ['BlueField-4', 'Pod 共享 KV cache', 'Spectrum-X', 'HBF（願景）'],
-      items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
-        ...grid(30, 40, 6, 3, 52, 60, 10, 24, 30, C.dpu, 'KV', 'BlueField-4 上下文記憶體儲存節點（NVMe 快閃）'),
-        B(400, 40, 36, 230, 30, C.opt, 'Sw', 'Spectrum-X 乙太網路：GPU ↔ 儲存'),
-        ...grid(30, 300, 4, 1, 80, 60, 14, 0, 24, '#06b6d4', 'HBF', 'HBF 高頻寬快閃層（願景）', F),
-        B(30, 380, 400, 50, 16, '#64748b', '物件儲存 / 資料湖', '訓練資料、日誌、agent 長期記憶')] },
-    { n: 'Vera CPU 機櫃（沙盒 / 工具 / RL 環境）', tag: 'mix', desc: 'Agent 與強化學習（RL）需要大量 CPU：執行模型寫出來的程式、開瀏覽器、呼叫 API、跑 RL 環境與評分器。GPU 如果等 CPU，就是在燒錢——所以 CPU:GPU 比例正在上升。NVIDIA 開始把 CPU 單獨成櫃供應：2026 年與 Meta 的合作包含首次大規模「只有 Grace」的部署，並規劃導入 Vera。', specs: ['CPU-only 機櫃', '程式沙盒 / 瀏覽器', 'RL 環境 rollout'],
-      items: [B(30, 110, 400, 240, 5, C.rack, '', 'CPU 機櫃區'),
-        ...tallRack(45, 130, 110, 200, 10, C.cpu, 'Vera 櫃', 'Vera CPU 運算托盤（純 CPU）'),
-        ...tallRack(175, 130, 110, 200, 10, C.cpu, 'Vera 櫃', 'Vera CPU 運算托盤（純 CPU）'),
-        ...tallRack(305, 130, 110, 200, 10, C.cpu, 'Vera 櫃', 'Vera CPU 運算托盤（純 CPU）')] },
-    { n: 'Vera CPU 節點', tag: 'now', desc: 'Vera：88 個 NVIDIA 自研 Arm「Olympus」核心、176 執行緒，搭配 SOCAMM LPDDR5X（可更換的低功耗記憶體模組），記憶體可達 TB 級；網路走 ConnectX-9 SuperNIC，BlueField-4 負責隔離與安全，讓每個 agent 的沙盒彼此隔開。', specs: ['88 核 / 176 執行緒', 'SOCAMM LPDDR5X', 'TB 級記憶體', 'BlueField-4 隔離'],
-      items: [B(30, 80, 400, 300, 5, '#334155', '', 'CPU 節點 PCB'),
-        B(70, 150, 110, 110, 12, C.cpu, 'Vera', 'Vera CPU（88 核 Olympus）'), B(280, 150, 110, 110, 12, C.cpu, 'Vera', 'Vera CPU'),
-        ...grid(60, 100, 8, 1, 36, 30, 10, 0, 6, '#64748b', '', 'SOCAMM LPDDR5X 記憶體模組'),
-        ...grid(60, 290, 8, 1, 36, 30, 10, 0, 6, '#64748b', '', 'SOCAMM LPDDR5X 記憶體模組'),
-        B(195, 160, 70, 40, 8, C.nic, 'CX-9', 'ConnectX-9 SuperNIC'), B(195, 215, 70, 40, 8, C.dpu, 'BF-4', 'BlueField-4 DPU：零信任隔離、儲存卸載')] },
-    { n: 'Superchip：CPU ↔ GPU 共享記憶體', tag: 'now', desc: 'Vera 與 Rubin 之間是 NVLink-C2C（1.8 TB/s，約 PCIe 6 的 7 倍），而且具快取一致性：GPU 可以直接把 CPU 那 TB 級的 LPDDR 當作第二層記憶體來放 KV cache，CPU 也能直接讀 GPU 的結果，工具呼叫的資料不用來回複製。', specs: ['NVLink-C2C 1.8 TB/s', '快取一致性', '統一位址空間'],
-      items: [B(40, 100, 380, 260, 5, '#334155', '', 'Superchip 板'),
-        B(180, 180, 100, 100, 12, C.cpu, 'Vera', 'Vera CPU'),
-        B(60, 150, 100, 160, 14, C.nv, 'Rubin', 'Rubin GPU（HBM4 288 GB）'), B(300, 150, 100, 160, 14, C.nv, 'Rubin', 'Rubin GPU'),
-        B(160, 222, 20, 16, 10, '#f97316', '', 'NVLink-C2C 1.8 TB/s（一致性）'), B(280, 222, 20, 16, 10, '#f97316', '', 'NVLink-C2C 1.8 TB/s（一致性）'),
-        ...grid(180, 115, 4, 1, 22, 50, 4, 0, 6, '#64748b', '', 'LPDDR5X：GPU 可直接存取的第二層記憶體'),
-        ...grid(180, 295, 4, 1, 22, 50, 4, 0, 6, '#64748b', '', 'LPDDR5X')] },
+    { n: '機櫃骨架：800V 供電 · 液冷 · 中背板', tag: 'future', z0: 0, desc: '單櫃功率從 NVL72 的約 130 kW 衝到約 600 kW：傳統 54V 銅排太粗太重，所以改成 800V 直流；全液冷，由 CDU 分配冷卻液；PCB 中背板負責 NVLink 走線。', specs: ['~600 kW', '800V HVDC', '100% 液冷'],
+      items: [B(50, 120, 360, 230, 6, C.rack, '', 'Kyber 機櫃底座'),
+        B(60, 252, 342, 8, 72, C.light, '', 'PCB 中背板：取代銅纜的 NVLink 走線', { z: 6, future: true }),
+        B(418, 120, 32, 230, 80, C.pwr, '800V', '800V HVDC 供電側櫃', F), B(10, 120, 32, 230, 60, C.cool, 'CDU', '液冷分配單元 CDU')] },
+    { n: '4 個運算艙 · 垂直刀片', tag: 'future', z0: 6, desc: '運算刀片像書一樣垂直插入，4 個艙並排。每片刀片上有 Rubin Ultra GPU 封裝與 Vera CPU。', specs: ['144 GPU 封裝', '垂直刀片'],
+      items: focusAt([0, 1, 2, 3].flatMap(cn => grid(62 + cn * 86, 135, 6, 1, 9, 110, 4, 0, 72, C.nv, '', `運算艙 ${cn + 1}：垂直運算刀片`, F)), 15) },
+    { n: 'NVLink 交換刀片', tag: 'future', z0: 6, desc: 'NVLink 是 NVIDIA 的 scale-up 網路：機櫃內所有 GPU 都連到 NVLink 交換器，共享記憶體位址，像一顆巨大 GPU。NVLink 5 每 GPU 1.8 TB/s（NVL72 合計 130 TB/s）；NVLink 6 加倍到 3.6 TB/s。NVLink Fusion 讓第三方 CPU / ASIC 也能接上。', specs: ['NVLink 6: 3.6 TB/s / GPU', 'NVLink Fusion'],
+      items: grid(62, 268, 4, 1, 78, 70, 8, 0, 50, C.sw, 'NVLink', 'NVLink 交換刀片', F) },
   ] };
 
-const amdAgent = {
-  title: 'AMD：EPYC + Instinct，CPU 與 GPU 都賣', gap: 115,
-  intro: 'AMD 是唯一同時擁有頂級 x86 伺服器 CPU 和資料中心 GPU 的公司。Agent 推升 CPU 需求，對 AMD 是雙重利多；而 MI300A 已經證明 CPU 與 GPU 可以放進同一顆封裝、共用同一塊 HBM。',
+const nvTray = {
+  short: '運算托盤', scale: '2× Vera CPU + 4× Rubin GPU', title: '運算托盤（以 Vera Rubin 為例）', gap: 75, packed: true,
+  intro: '抽出一片運算托盤：CPU 和 GPU 都在這裡。Vera CPU 以 NVLink-C2C（1.8 TB/s、快取一致性）和 Rubin 共享記憶體，GPU 可以直接把 CPU 的 TB 級 LPDDR 當作第二層記憶體來放 KV cache。（Kyber 刀片的細節尚未完全公開，這裡以 Vera Rubin NVL144 托盤示意。）',
   layers: [
-    { n: '記憶體擴充與儲存層', tag: 'mix', desc: 'CXL 記憶體擴充 / 池化（EPYC 支援 CXL）讓 CPU 節點掛上更大的記憶體，放向量資料庫、上下文與 agent 長期記憶；Pensando Salina DPU 負責儲存與前端網路卸載。整櫃 CXL 記憶體池是下一步。', specs: ['CXL 記憶體池', 'Salina DPU', '向量資料庫'],
+    { n: '托盤 PCB + NVLink 連接器', tag: 'now', z0: 0, desc: '托盤主機板；後緣的連接器把每顆 GPU 的 NVLink 接到交換刀片。', specs: ['NVLink 連接器'],
+      items: [B(30, 80, 400, 300, 5, '#334155', '', '運算托盤 PCB'), ...grid(50, 88, 4, 1, 80, 16, 12, 0, 12, C.sw, '', 'NVLink 連接器（往交換刀片）', { z: 5 })] },
+    { n: '晶片：Vera CPU · Rubin GPU · 網路', tag: 'mix', z0: 5, desc: '2 顆 Vera CPU（88 核自研 Arm Olympus、176 執行緒，搭 SOCAMM LPDDR5X）+ 4 顆 Rubin GPU（HBM4 288 GB）。8 張 ConnectX-9 1.6T SuperNIC 做 scale-out，BlueField-4 DPU 管儲存、安全與 agent 沙盒隔離。可選配 Rubin CPX（GDDR7，專做長上下文 prefill）；HBF 是未來的大容量記憶體層。', specs: ['2× Vera + 4× Rubin', 'NVLink-C2C 1.8 TB/s', 'CX-9 1.6T ×8', 'BlueField-4'],
+      items: [...focusAt([50, 140, 250, 340].map(x => B(x, 115, 80, 80, 12, C.nv, 'Rubin', 'Rubin GPU（HBM4 288 GB）')), 1),
+        B(80, 225, 70, 60, 9, C.cpu, 'Vera', 'Vera CPU：88 核 Olympus，以 NVLink-C2C 與 GPU 共享記憶體'), B(300, 225, 70, 60, 9, C.cpu, 'Vera', 'Vera CPU'),
+        B(160, 225, 30, 60, 5, '#64748b', '', 'SOCAMM LPDDR5X：GPU 可直接存取的第二層記憶體'), B(260, 225, 30, 60, 5, '#64748b', '', 'SOCAMM LPDDR5X'),
+        B(200, 225, 50, 60, 9, C.dpu, 'BF-4', 'BlueField-4 DPU'),
+        ...grid(45, 340, 8, 1, 34, 26, 12, 0, 8, C.nic, 'CX9', 'ConnectX-9 1.6T SuperNIC'),
+        B(385, 225, 40, 40, 8, '#f97316', 'CPX', 'Rubin CPX：GDDR7 的 prefill 加速器（可選）', F), B(385, 275, 40, 40, 8, '#06b6d4', 'HBF', 'HBF 高頻寬快閃（願景）', F)] },
+    { n: '液冷冷板', tag: 'now', z0: 17, desc: '整片托盤 100% 液冷：冷板直接壓在 GPU 與 CPU 上，冷卻液經歧管進出機櫃。', specs: ['冷板', '歧管'],
+      items: [...[50, 140, 250, 340].map(x => B(x - 2, 113, 84, 84, 4, C.cool, '', '冷板')), B(78, 223, 74, 64, 4, C.cool, '', '冷板'), B(298, 223, 74, 64, 4, C.cool, '', '冷板'),
+        B(40, 204, 380, 10, 6, C.cool, '', '液冷歧管')] },
+  ] };
+Object.assign(nvPackage, { short: 'GPU 封裝', scale: 'Rubin Ultra · 4 晶粒 + 16 HBM4E', intro: '最後拆開一顆 GPU 封裝。' + nvPackage.intro });
+
+/* AMD */
+const amdPod = {
+  short: 'AI 叢集 POD', scale: 'GW 級 · OpenAI 6 GW 合作', title: 'AMD AI 叢集（POD）', gap: 130,
+  intro: '最外層：AMD 的開放式 AI 叢集。上層運算廳：Helios GPU 機櫃 + EPYC CPU 機櫃（AMD 是唯一 CPU 與 GPU 都頂級的公司，agent 推升 CPU 需求是雙重利多）。下層：UEC 乙太網路、CXL 記憶體池與儲存。點閃爍的機櫃往下拆。',
+  layers: [
+    { n: '網路 · 儲存 · 記憶體池', tag: 'mix', desc: '機櫃之間全部走標準乙太網路 + UEC 1.0 傳輸協定（封包噴灑、多路徑、硬體擁塞控制），效能對標 InfiniBand 但開放、多供應商。CXL 記憶體池放向量資料庫與 agent 上下文；Pensando Salina DPU 負責儲存與前端網路。AMD 也與 IBM 合作量子運算。', specs: ['UEC 1.0', 'CXL 記憶體池', 'Salina DPU', 'IBM 量子合作'],
       items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
-        ...grid(30, 40, 4, 2, 80, 70, 14, 24, 28, C.hbm, 'CXL', 'CXL 記憶體池設備（願景 / 早期部署）', F),
-        ...grid(30, 230, 4, 1, 80, 70, 14, 0, 26, C.dpu, '儲存', 'Salina DPU 驅動的儲存節點'),
-        B(400, 40, 36, 260, 30, C.opt, 'UEC', 'UEC 乙太網路'),
-        B(30, 330, 400, 90, 14, '#64748b', '物件儲存 / 資料湖', '資料、日誌、agent 長期記憶')] },
-    { n: 'EPYC CPU 機櫃（沙盒 / 工具 / RL）', tag: 'mix', desc: 'AMD 指出 agentic AI 正推升伺服器 CPU 需求：每個 agent 都可能開出多個沙盒、容器與工具程序，RL 訓練更需要成千上萬個並行環境。高核心密度的 EPYC（Venice 最高 256 核）適合大量平行的小任務。', specs: ['高核心密度', '沙盒 / 容器', 'RL 環境'],
-      items: [B(30, 110, 400, 240, 5, C.rack, '', 'CPU 機櫃區'),
-        ...tallRack(45, 130, 110, 200, 10, C.cpu, 'EPYC 櫃', 'EPYC Venice CPU 伺服器'),
-        ...tallRack(175, 130, 110, 200, 10, C.cpu, 'EPYC 櫃', 'EPYC Venice CPU 伺服器'),
-        ...tallRack(305, 130, 110, 200, 10, C.cpu, 'EPYC 櫃', 'EPYC Venice CPU 伺服器')] },
-    { n: 'EPYC Venice 節點', tag: 'now', desc: '2 顆 Venice（Zen 6、2nm，最高 256 核）：大量 DDR5 / MRDIMM 記憶體通道、CXL 記憶體擴充，以 Pollara / Vulcano NIC 連網；SEV-SNP 機密運算讓不同租戶的 agent 在硬體層級彼此隔離。', specs: ['Zen 6 / 2nm', '最高 256 核', 'DDR5 / MRDIMM', 'SEV-SNP'],
-      items: [B(30, 80, 400, 300, 5, '#334155', '', 'CPU 節點 PCB'),
-        B(70, 160, 110, 110, 12, C.cpu, 'Venice', 'EPYC Venice'), B(280, 160, 110, 110, 12, C.cpu, 'Venice', 'EPYC Venice'),
-        ...grid(50, 95, 16, 1, 18, 50, 4.5, 0, 14, '#64748b', '', 'DDR5 / MRDIMM'),
-        ...grid(50, 300, 4, 1, 50, 40, 10, 0, 10, C.hbm, 'CXL', 'CXL 記憶體擴充模組'),
-        B(300, 300, 100, 40, 8, C.nic, 'Vulcano', 'Pensando NIC'), B(195, 190, 70, 50, 8, C.dpu, 'DPU', 'Salina DPU')] },
-    { n: 'CPU + GPU 同封裝：MI300A APU', tag: 'mix', desc: 'AMD 最獨特的牌：MI300A 已把 Zen 4 CPU 晶粒（3 顆 CCD、24 核）和 CDNA 3 GPU 晶粒（6 顆 XCD）放在同一顆 3.5D 封裝，共用 128 GB HBM3（El Capitan 超級電腦）。CPU 和 GPU 看同一塊記憶體，零複製——這是「CPU + GPU 融合」的終極形態，未來是否擴大到 AI 資料中心是重要看點。', specs: ['3 CCD + 6 XCD', '128 GB 統一 HBM3', 'El Capitan'],
-      items: [B(30, 40, 400, 380, 6, C.int, '', '中介層'),
-        ...at([130, 232], [60, 232], 98, 168, 6, C.base, '', '主動式 IOD', { z: 6 }),
-        ...[[138, 70], [240, 70], [138, 145], [240, 145], [138, 242], [240, 242]].map(([x, y]) => B(x, y, 82, 66, 8, C.amd, 'XCD', 'CDNA 3 GPU 晶粒', { z: 12 })),
-        ...[[138, 318], [204, 318], [270, 318]].map(([x, y]) => B(x, y, 58, 66, 8, C.cpu, 'CCD', 'Zen 4 CPU 晶粒（8 核）', { z: 12 })),
-        ...at([45, 88, 330, 373], [60, 240], 40, 160, 26, C.hbm, 'HBM3', 'HBM3：CPU 與 GPU 共用', { z: 6 })] },
+        ...grid(30, 30, 8, 1, 42, 40, 8, 0, 30, C.opt, 'UEC', 'UEC 乙太網路交換器（Broadcom Tomahawk 6 等）'),
+        ...grid(30, 300, 3, 1, 64, 130, 8, 0, 28, C.dpu, '儲存', 'Salina DPU 儲存節點'),
+        ...grid(254, 300, 2, 1, 40, 130, 8, 0, 24, C.hbm, 'CXL', 'CXL 記憶體池（願景 / 早期）', F),
+        B(350, 300, 90, 60, 30, '#ec4899', 'QPU', 'IBM 量子處理器協作（願景）', F),
+        B(350, 370, 90, 60, 40, '#fb7185', 'MI500', 'MI500 機櫃（2027 路線圖）', F)] },
+    { n: '運算廳：Helios 機櫃 + EPYC CPU 機櫃', tag: 'mix', desc: 'Helios 雙寬機櫃（72 顆 MI450）負責訓練與推論；EPYC Venice CPU 機櫃（最高 256 核）負責 agent 的沙盒、容器與 RL 環境。OpenAI、Oracle、Meta 是早期大客戶。', specs: ['Helios = 想', 'EPYC = 做'],
+      items: [...focusAt(grid(30, 90, 6, 3, 58, 52, 9, 18, 44, C.amd, 'Helios', 'Helios 雙寬機櫃（72× MI450）'), 8),
+        ...grid(30, 300, 8, 1, 42, 40, 8, 0, 40, C.cpu, 'EPYC', 'EPYC Venice CPU 機櫃：agent 沙盒 / 工具 / RL')] },
   ] };
 
-const ggAgent = {
-  title: 'Google：Axion + TPU，agent 跑在自家整套堆疊上', gap: 115,
-  intro: 'Google 同時是硬體商、雲端商、模型商（Gemini）與 agent 平台商。它的 agent 基礎設施把 Axion Arm CPU、Titanium 卸載、TPU 與全球儲存系統綁在一起協同設計。',
+const amdRack = {
+  short: '機櫃', scale: 'Helios · 72 GPU · 2.9 EF FP4', title: 'Helios 機櫃 · 72× MI450（2026）', gap: 70, packed: true,
+  intro: '鑽進一個 Helios 機櫃：OCP Open Rack Wide 雙寬設計（機櫃能力來自收購 ZT Systems），72 顆 MI450、31 TB HBM4、FP4 約 2.9 EF、scale-up 總頻寬 260 TB/s，全液冷。',
   layers: [
-    { n: '儲存與資料層', tag: 'now', desc: 'Colossus 分散式檔案系統、各種資料庫與向量檢索；Titanium 卸載系統把網路與儲存 I/O 從主機 CPU 拿走。Agent 的長期記憶、RAG 檢索資料、上下文快取都在這一層。', specs: ['Colossus', 'Titanium 卸載', '向量檢索'],
-      items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
-        ...grid(30, 40, 6, 3, 52, 60, 10, 24, 28, C.dpu, '儲存', 'Colossus 儲存節點'),
-        B(400, 40, 36, 230, 30, C.opt, 'Jupiter', 'Jupiter 網路'),
-        B(30, 300, 190, 60, 22, C.hbm, '向量檢索', '向量資料庫 / RAG'), B(240, 300, 190, 60, 22, '#06b6d4', '上下文快取', '上下文 / KV 快取層'),
-        B(30, 380, 400, 50, 14, '#64748b', '資料湖', '資料、日誌、agent 長期記憶')] },
-    { n: 'Axion CPU 叢集', tag: 'now', desc: 'Google 自研 Arm CPU Axion（C4A、N4A 等機型）承接一般雲端與 agent 工作負載：程式碼執行沙盒、瀏覽器、Gemini 工具呼叫、資料前處理。Google 也提供 Agent Engine 這類受管 agent 執行環境。', specs: ['Axion（Arm）', 'C4A / N4A', '受管 agent 執行環境'],
-      items: [B(30, 110, 400, 240, 5, C.rack, '', 'CPU 機櫃區'),
-        ...tallRack(45, 130, 110, 200, 10, C.cpu, 'Axion 櫃', 'Axion CPU 伺服器'),
-        ...tallRack(175, 130, 110, 200, 10, C.cpu, 'Axion 櫃', 'Axion CPU 伺服器'),
-        ...tallRack(305, 130, 110, 200, 10, C.cpu, 'Axion 櫃', 'Axion CPU 伺服器')] },
-    { n: 'Axion 節點', tag: 'now', desc: 'Arm Neoverse 核心的 Axion CPU + DDR5，搭配 Titanium 卸載卡處理網路、儲存與安全，CPU 核心幾乎全部留給工作負載；Confidential VM 提供機密運算隔離。', specs: ['Arm Neoverse', 'Titanium', 'Confidential VM'],
-      items: [B(30, 80, 400, 300, 5, '#334155', '', 'CPU 節點 PCB'),
-        B(80, 160, 120, 120, 12, C.cpu, 'Axion', 'Axion CPU'),
-        ...grid(60, 95, 8, 1, 36, 45, 10, 0, 12, '#64748b', '', 'DDR5'),
-        B(250, 160, 140, 60, 10, C.dpu, 'Titanium', 'Titanium 卸載卡：網路 / 儲存 / 安全'), B(250, 235, 140, 45, 8, C.nic, 'NIC', '網路介面')] },
-    { n: 'TPU 主機：Axion + TPU', tag: 'mix', desc: 'TPU 托盤的主機 CPU 正逐步換成 Axion：CPU 負責餵資料、跑 tokenizer、排程多顆 TPU，以及把 KV cache 卸載到主機記憶體。CPU 與 TPU 一起設計，是 Google「整個資料中心是一台電腦」的一部分。', specs: ['Axion 主機', 'PCIe', 'KV 卸載到主機'],
-      items: [B(30, 80, 400, 300, 5, '#334155', '', '主機 + TPU 托盤'),
-        B(60, 180, 90, 90, 12, C.cpu, 'Axion', 'Axion 主機 CPU'),
-        ...grid(60, 100, 4, 1, 20, 60, 4, 0, 8, '#64748b', '', '主機 DDR5（可放 KV cache）'),
-        ...at([190, 310], [110, 240], 100, 100, 12, C.gg, 'TPU', 'Ironwood TPU'),
-        B(150, 215, 40, 16, 8, '#f97316', '', 'PCIe：主機 ↔ TPU')] },
+    { n: '機櫃底座 · 液冷', tag: 'now', z0: 0, desc: '雙寬機櫃底座與液冷歧管。', specs: ['OCP ORW', '液冷'],
+      items: [B(40, 120, 380, 220, 6, C.rack, '', 'Helios 雙寬機櫃底座'), B(55, 318, 350, 16, 14, C.cool, '', '液冷歧管', { z: 6 })] },
+    { n: '運算托盤 ×18', tag: 'now', z0: 6, desc: '左右兩疊共 18 個運算托盤，每個托盤 1 顆 EPYC + 4 顆 MI450。', specs: ['18 托盤', '72 GPU'],
+      items: focusAt([...Array.from({ length: 9 }, (_, i) => B(55, 140, 150, 170, 6, C.amd, i === 8 ? '運算托盤' : '', '運算托盤（1 CPU + 4 GPU）', { z: i * 9 })),
+        ...Array.from({ length: 9 }, (_, i) => B(255, 140, 150, 170, 6, C.amd, i === 8 ? '運算托盤' : '', '運算托盤（1 CPU + 4 GPU）', { z: i * 9 }))], 8) },
+    { n: 'UALink scale-up 交換托盤', tag: 'mix', z0: 6, desc: 'Helios 用「UALink over Ethernet」（UALoE）：GPU 端說 UALink 協定，先跑在乙太網路交換晶片上；等原生 UALink 交換器成熟再切換。UALink 1.0：每通道 200 Gb/s、單網域最多 1,024 顆加速器、記憶體語意。', specs: ['UALink 1.0', '200G / lane', '≤1,024 加速器'],
+      items: Array.from({ length: 6 }, (_, i) => B(214, 140, 32, 170, 9, C.sw, i === 5 ? 'Sw' : '', 'UALink（over Ethernet）交換托盤', { z: i * 13 })) },
+    { n: '電源層', tag: 'now', z0: 92, desc: '電源 shelf，把設施電力轉換後供給整櫃。', specs: ['Power shelf'],
+      items: [B(55, 140, 350, 170, 6, C.pwr, '電源 shelf', '電源 shelf')] },
   ] };
+
+const amdTray = {
+  short: '運算托盤', scale: '1× EPYC Venice + 4× MI450', title: 'Helios 運算托盤', gap: 75, packed: true,
+  intro: '抽出一片運算托盤：1 顆 EPYC Venice CPU + 4 顆 MI450 GPU + Pensando Vulcano 800G AI NIC。CPU 與 GPU 之間走 PCIe 6 / Infinity Fabric。AMD 也有 CPU + GPU 同封裝的 APU（MI300A，共用 128 GB HBM3），是「融合」路線的先行者。',
+  layers: [
+    { n: '托盤 PCB + UALink 連接器', tag: 'now', z0: 0, desc: '托盤主機板與 scale-up 連接器。', specs: ['UALink 連接器'],
+      items: [B(30, 80, 400, 300, 5, '#334155', '', '運算托盤 PCB'), ...grid(50, 88, 4, 1, 80, 16, 15, 0, 12, C.sw, '', 'UALink 連接器', { z: 5 })] },
+    { n: '晶片：EPYC CPU · MI450 GPU · 網路', tag: 'now', z0: 5, desc: 'EPYC「Venice」（Zen 6、2nm、最高 256 核）負責主控、資料前處理與 agent 工具執行；4 顆 MI450（432 GB HBM4）；Pensando Vulcano 800G NIC 同時支援 UEC 與 UALink。', specs: ['Venice Zen 6', 'MI450 ×4', 'Vulcano 800G'],
+      items: [...focusAt([50, 145, 250, 345].map(x => B(x, 115, 80, 85, 12, C.amd, 'MI450', 'Instinct MI450：432 GB HBM4')), 1),
+        B(180, 225, 100, 70, 9, C.cpu, 'Venice', 'EPYC Venice（Zen 6）'), B(60, 225, 90, 70, 6, '#64748b', 'DDR5', 'CPU 記憶體'),
+        ...[50, 145, 250, 345].map(x => B(x, 320, 80, 30, 8, C.nic, 'Vulcano', 'Pensando Vulcano 800G AI NIC（UEC）'))] },
+    { n: '液冷冷板', tag: 'now', z0: 17, desc: '冷板壓在 GPU 與 CPU 上。', specs: ['液冷'],
+      items: [...[50, 145, 250, 345].map(x => B(x - 2, 113, 84, 89, 4, C.cool, '', '冷板')), B(178, 223, 104, 74, 4, C.cool, '', '冷板'), B(40, 205, 380, 10, 6, C.cool, '', '液冷歧管')] },
+  ] };
+Object.assign(amdPackage, { short: 'GPU 封裝（3.5D）', scale: 'MI450 · 432 GB HBM4', intro: '最後拆開一顆 GPU 封裝。' + amdPackage.intro });
+
+/* GOOGLE */
+const ggPod = {
+  short: '多 Pod 資料中心', scale: '數十萬顆 TPU', title: 'Google 多 Pod 資料中心', gap: 130,
+  intro: '最外層：Google 把整個資料中心當成一台電腦。上層是多個 TPU Superpod + Axion CPU 叢集（agent 沙盒、工具執行、資料前處理）；下層是 Jupiter 網路 + OCS 光路交換與 Colossus 儲存。Pathways / Multislice 讓一個訓練任務跨多個 Pod。點閃爍的 Pod 往下拆。',
+  layers: [
+    { n: 'Jupiter 網路 · 儲存 · 量子', tag: 'mix', desc: 'Jupiter 資料中心網路以 OCS（MEMS 光路交換）取代傳統 spine，可依工作負載重組拓撲；Colossus 分散式儲存放資料、檢索索引與 agent 長期記憶。Willow 量子晶片是更遠期的另一條運算路線。', specs: ['Jupiter + OCS', 'Colossus', 'Willow（願景）'],
+      items: [B(10, 10, 440, 440, 4, C.floor, '', '資料中心樓板'),
+        ...grid(30, 30, 8, 1, 42, 40, 8, 0, 30, C.opt, 'OCS', 'Jupiter 網路 + OCS 光路交換'),
+        ...grid(30, 300, 4, 1, 60, 130, 8, 0, 28, C.dpu, '儲存', 'Colossus 儲存'),
+        B(310, 300, 30, 130, 22, C.hbm, '', '向量檢索 / 上下文快取'),
+        B(350, 300, 90, 130, 30, '#ec4899', 'Willow', 'Willow 量子晶片（遠期願景）', F)] },
+    { n: 'TPU Superpods + Axion CPU 叢集', tag: 'now', desc: '多個 Ironwood Superpod（每個 9,216 顆 TPU）負責訓練與推論；Axion Arm CPU 叢集負責 agent 的程式碼執行沙盒、瀏覽器、Gemini 工具呼叫與資料前處理。2025 起 TPU 也對外大規模供應（如 Anthropic）。', specs: ['Superpod ×N', 'Axion = 做'],
+      items: [...focusAt(at([30, 235], [80, 190], 195, 100, 24, C.gg, 'Superpod', 'Ironwood Superpod（9,216 TPU）'), 0),
+        ...grid(30, 300, 8, 1, 42, 40, 8, 0, 40, C.cpu, 'Axion', 'Axion CPU 機櫃：agent 沙盒 / 工具 / 前處理')] },
+  ] };
+
+const ggSuperpod = {
+  short: 'Superpod', scale: '9,216 TPU · 42.5 EF FP8', title: 'Ironwood Superpod · 9,216 TPU', gap: 70, packed: true,
+  intro: '鑽進一個 Superpod：144 個機櫃 × 64 顆 = 9,216 顆 TPU，FP8 42.5 EF、1.77 PB 共享 HBM。機櫃之間的 ICI 透過 OCS 連接，可以動態重組拓撲、繞過故障機櫃，並切成不同大小的 slice 給不同客戶。',
+  layers: [
+    { n: '144 個 TPU 機櫃', tag: 'now', z0: 0, desc: '12 × 12 個機櫃，每櫃 64 顆 TPU。', specs: ['144 櫃', '9,216 TPU', '1.77 PB HBM'],
+      items: [B(30, 30, 400, 400, 4, '#1e293b', '', 'Superpod'), ...focusAt(grid(60, 60, 12, 12, 24, 24, 4, 4, 18, C.gg, '', 'TPU 機櫃（64 顆）', { z: 4 }), 64)] },
+    { n: 'OCS 光路交換器', tag: 'now', z0: 0, desc: 'OCS 用 MEMS 微鏡把光束從一根光纖直接轉到另一根，不做光電轉換、與速率無關，幾乎零延遲；切換以毫秒計，適合重組拓撲而非逐封包交換。', specs: ['MEMS', '可重構 3D Torus'],
+      items: [...grid(60, 36, 6, 1, 52, 16, 4, 0, 26, C.opt, '', 'OCS 光路交換器', { z: 4 }), ...grid(60, 408, 6, 1, 52, 16, 4, 0, 26, C.opt, '', 'OCS 光路交換器', { z: 4 })] },
+  ] };
+
+const cubeDesc = '立方體的一層：16 顆 TPU。每顆 TPU 都用銅線 ICI 和前後左右上下 6 個鄰居直連，所以 TPU 不需要 NVSwitch 這類交換晶片。';
+const ggRack = {
+  short: '機櫃（4×4×4）', scale: '64 TPU · 銅線 ICI', title: 'TPU 機櫃 · 4×4×4 立方', gap: 42, packed: true,
+  intro: '鑽進一個機櫃：64 顆 TPU 排成 4×4×4 立方體。立方體內部用銅線 ICI 直連，立方體的 6 個面再用光纖接到 OCS，組成更大的 3D Torus。',
+  layers: [
+    { n: '機櫃底座', tag: 'now', z0: 0, desc: '機櫃結構。', specs: [], items: [B(110, 110, 240, 240, 4, C.rack, '', '機櫃底座')] },
+    ...[0, 1, 2, 3].map(t => ({ n: `第 ${t + 1} 層 TPU（4×4）`, tag: 'now', z0: 4 + t * 24, desc: cubeDesc, specs: ['16 TPU', '6 鄰居 ICI'],
+      items: t === 3 ? focusAt(grid(122, 122, 4, 4, 42, 42, 12, 12, 14, C.gg, 'TPU', `TPU（第 ${t + 1} 層）`), 5) : grid(122, 122, 4, 4, 42, 42, 12, 12, 14, C.gg, 'TPU', `TPU（第 ${t + 1} 層）`) })),
+    { n: '往 OCS 的光纖', tag: 'now', z0: 4, desc: '立方體的外表面以光纖連到 OCS，讓 144 個立方體連成一個 Superpod。', specs: ['光纖', 'OCS'],
+      items: [B(360, 110, 26, 240, 90, C.opt, '', '往 OCS 的光纖（立方體的面）'), B(110, 360, 240, 26, 90, C.opt, '', '往 OCS 的光纖（立方體的面）')] },
+  ] };
+
+const ggTray = {
+  short: 'TPU 托盤', scale: '4 TPU + Axion 主機', title: 'TPU 托盤', gap: 75, packed: true,
+  intro: '抽出一片托盤：4 顆 TPU、液冷冷板、ICI 連接埠。主機 CPU（逐步換成自研 Axion）透過 PCIe 管理 TPU、餵資料、跑 tokenizer，並可把 KV cache 卸載到主機記憶體；TPU 之間的資料不經過 CPU，直接走 ICI。',
+  layers: [
+    { n: '托盤 PCB + ICI 連接埠', tag: 'now', z0: 0, desc: '托盤主機板；前緣是 ICI 連接埠（銅線接鄰居、光纖接 OCS）。', specs: ['ICI 埠'],
+      items: [B(40, 80, 380, 300, 5, '#334155', '', '托盤 PCB'), ...grid(60, 344, 6, 1, 48, 22, 10, 0, 10, C.opt, 'ICI', 'ICI 連接埠（銅 / 光）', { z: 5 })] },
+    { n: '晶片：TPU ×4 · Axion 主機', tag: 'now', z0: 5, desc: '4 顆 Ironwood TPU；右側是到 Axion 主機 CPU 的 PCIe 連結。Google 把 CPU、TPU、網路一起協同設計。', specs: ['Ironwood ×4', 'Axion 主機', 'PCIe'],
+      items: [...focusAt(at([80, 250], [110, 230], 110, 100, 12, C.gg, 'Ironwood', 'Ironwood TPU'), 0),
+        B(380, 120, 30, 200, 8, C.cpu, 'Axion', 'PCIe → Axion 主機 CPU')] },
+    { n: '液冷冷板', tag: 'now', z0: 17, desc: 'TPU 從 v3 起就是液冷，Google 是大規模液冷的先行者。', specs: ['液冷'],
+      items: [...at([78, 248], [108, 228], 114, 104, 4, C.cool, '', '冷板'), B(60, 90, 340, 10, 6, C.cool, '', '液冷管路')] },
+  ] };
+Object.assign(ggPackage, { short: 'TPU 封裝', scale: 'Ironwood · 192 GB HBM3E', intro: '最後拆開一顆 TPU。' + ggPackage.intro });
 
 const VENDORS = [
-  { id: 'nv', n: 'NVIDIA', k: '#76b900', scenes: [['封裝拆解', nvPackage], ['系統拆解（托盤→AI 工廠）', nvSystem], ['Agent 層（CPU + 記憶體）', nvAgent]],
+  { id: 'nv', n: 'NVIDIA', k: '#76b900', levels: [nvPod, nvRack, nvTray, nvPackage],
     road: [
       ['2024', 'Blackwell GB200 NVL72', '2 晶粒、HBM3E 192 GB、NVLink 5 1.8 TB/s，72 GPU 一櫃'],
       ['2025', 'Blackwell Ultra GB300 NVL72', 'HBM3E 288 GB、ConnectX-8 800G、Spectrum-XGS'],
@@ -535,7 +515,7 @@ const VENDORS = [
       ['2027', 'Rubin Ultra NVL576（Kyber）', '4 晶粒、HBM4E ~1 TB、垂直刀片、800V HVDC', 1],
       ['2028', 'Feynman', '下一代 HBM、更多 3D 堆疊與光學（細節未公布）', 1]],
     strat: ['<b>全棧垂直整合</b>：CPU + GPU + DPU + NIC + 交換器 + 機櫃 + CUDA，一家全包。', '<b>NVLink 是護城河</b>，但用 NVLink Fusion 開放給第三方 CPU / ASIC，把對手拉進自己的生態。', '<b>機櫃即產品</b>：從 NVL72 到 Kyber NVL576，單櫃功率從 ~130 kW 走向 ~600 kW，推動 800V 直流與全液冷。', '<b>光進機櫃</b>：先在交換器上 CPO，再讓 NVLink 走光。', '<b>CPU 重新變重要</b>：Vera 可單獨成櫃（Meta 大規模 Grace-only 部署），CPU 與 GPU 用 NVLink-C2C 共享記憶體，BlueField-4 上下文記憶體儲存讓 agent 的 KV cache 跨回合重用。', '<b>延伸到量子</b>：NVQLink / CUDA-Q 讓 GPU 成為 QPU 的控制與糾錯核心。'] },
-  { id: 'amd', n: 'AMD', k: '#e3342f', scenes: [['封裝拆解（3.5D）', amdPackage], ['系統拆解（托盤→叢集）', amdSystem], ['Agent 層（CPU + APU）', amdAgent]],
+  { id: 'amd', n: 'AMD', k: '#e3342f', levels: [amdPod, amdRack, amdTray, amdPackage],
     road: [
       ['2023', 'MI300X', 'CDNA 3、3.5D chiplet、192 GB HBM3'],
       ['2024', 'MI325X', '256 GB HBM3E'],
@@ -543,7 +523,7 @@ const VENDORS = [
       ['2026', 'MI450 + Helios 機櫃', '432 GB HBM4、UALink、Venice、Vulcano 800G、72 GPU 整櫃'],
       ['2027', 'MI500 + Verano', '下一代機櫃方案（細節未公布）', 1]],
     strat: ['<b>開放對抗封閉</b>：UALink（scale-up）、UEC（scale-out）、OCP 機櫃、ROCm 開源，聯合整個產業對抗 NVLink / CUDA。', '<b>封裝領先</b>：最早量產 3.5D（2.5D 中介層 + 3D 混合鍵合），chiplet 讓良率與產品組合更靈活。', '<b>記憶體容量優勢</b>：每代 HBM 容量都比同期 NVIDIA 大，主打大模型推論的 TCO。', '<b>補齊整櫃能力</b>：收購 ZT Systems 取得機櫃設計，Helios 首次與 NVL 機櫃正面對決。', '<b>CPU + GPU 雙引擎</b>：agent 推升 EPYC 需求；MI300A 已示範 CPU 與 GPU 同封裝共用 HBM，是「融合」路線的先行者。', '<b>每年一代</b>的節奏，並與 OpenAI、Oracle、Meta 綁定大規模部署。'] },
-  { id: 'gg', n: 'Google', k: '#4285f4', scenes: [['封裝拆解', ggPackage], ['系統拆解（托盤→多 Pod）', ggSystem], ['Agent 層（Axion + 儲存）', ggAgent]],
+  { id: 'gg', n: 'Google', k: '#4285f4', levels: [ggPod, ggSuperpod, ggRack, ggTray, ggPackage],
     road: [
       ['2021', 'TPU v4', '首次以 OCS 光路交換組 4,096 顆 Pod'],
       ['2023', 'TPU v5e / v5p', 'v5p：8,960 顆 Pod'],
@@ -554,17 +534,19 @@ const VENDORS = [
 ];
 
 /* ---------- engine ---------- */
-const stage = $('#stage'), viewer = $('#viewer'), tooltip = $('#tooltip'), info = $('#info'), list = $('#layerList'), explodeIn = $('#explode');
-let vendor = VENDORS[0], sceneIdx = 0, scene = null;
-let rx = 58, rz = -38, spin = false, isolate = -1, selBox = null;
+const stage = $('#stage'), wrap = $('#sceneWrap'), viewer = $('#viewer'), tooltip = $('#tooltip'), info = $('#info'), list = $('#layerList'), explodeIn = $('#explode');
+const badgeEl = $('#lvlBadge');
+let vendor = VENDORS[0], levelIdx = 0, scene = null;
+let rx = 58, rz = -38, spin = false, isolate = -1, selBox = null, busy = false, playTok = 0, targetExplode = 0.7;
 const layerEls = [];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function hexRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 function shade(h, f) { const [r, g, b] = hexRgb(h); const m = v => Math.max(0, Math.min(255, Math.round(v * f))); return `rgb(${m(r)},${m(g)},${m(b)})`; }
 function lum(h) { const [r, g, b] = hexRgb(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
 
 function makeBox(it, li, bi) {
-  const b = el('div', 'box' + (it.future ? ' future' : ''));
+  const b = el('div', 'box' + (it.future ? ' future' : '') + (it.focus ? ' focus' : ''));
   b.dataset.l = li; b.dataset.b = bi;
   Object.assign(b.style, { left: it.x + 'px', top: it.y + 'px', width: it.w + 'px', height: it.d + 'px', transform: `translateZ(${it.z || 0}px)` });
   const c = it.c, h = it.h;
@@ -581,17 +563,30 @@ function makeBox(it, li, bi) {
     Object.assign(s.style, { width: w + 'px', height: hh + 'px', left: left + 'px', top: topPx + 'px', transformOrigin: origin, transform: rot, background: shade(c, f) });
     b.appendChild(s);
   };
-  side(it.w, h, 0, it.d, 'top', 'rotateX(90deg)', .62);   // front (y = d)
-  side(it.w, h, 0, 0, 'top', 'rotateX(90deg)', .8);       // back (y = 0)
-  side(h, it.d, 0, 0, 'left', 'rotateY(-90deg)', .7);     // left (x = 0)
-  side(h, it.d, it.w, 0, 'left', 'rotateY(-90deg)', .52); // right (x = w)
+  side(it.w, h, 0, it.d, 'top', 'rotateX(90deg)', .62);
+  side(it.w, h, 0, 0, 'top', 'rotateX(90deg)', .8);
+  side(h, it.d, 0, 0, 'left', 'rotateY(-90deg)', .7);
+  side(h, it.d, it.w, 0, 'left', 'rotateY(-90deg)', .52);
   return b;
 }
-
 function layerHeight(L) { return Math.max(...L.items.map(i => (i.z || 0) + i.h)); }
+function badge(tag) { return tag === 'future' ? '<span class="badge f">願景</span>' : tag === 'mix' ? '<span class="badge f">現況→願景</span>' : '<span class="badge">已公布</span>'; }
+
+function drawStepper() {
+  const mt = $('#modeTabs'); mt.innerHTML = '';
+  vendor.levels.forEach((L, i) => {
+    if (i) mt.appendChild(el('span', 'sep', '›'));
+    const b = el('button', i === levelIdx ? 'on' : (i < levelIdx ? 'done' : ''), `<i>${i + 1}</i>${L.short}`);
+    b.style.setProperty('--k', vendor.k);
+    b.onclick = () => { playTok++; setPlay(false); go(i); };
+    mt.appendChild(b);
+  });
+  $('#upBtn').disabled = levelIdx === 0;
+  $('#downBtn').disabled = levelIdx === vendor.levels.length - 1;
+}
 
 function buildScene() {
-  scene = vendor.scenes[sceneIdx][1];
+  scene = vendor.levels[levelIdx];
   stage.innerHTML = ''; layerEls.length = 0; isolate = -1; selBox = null;
   let cum = 0;
   scene.layers.forEach((L, li) => {
@@ -600,7 +595,6 @@ function buildScene() {
     L.items.forEach((it, bi) => le.appendChild(makeBox(it, li, bi)));
     stage.appendChild(le); layerEls.push(le);
   });
-  // list
   list.innerHTML = '';
   list.style.setProperty('--k', vendor.k);
   scene.layers.forEach((L, li) => {
@@ -609,42 +603,93 @@ function buildScene() {
     item.onclick = () => { isolate = isolate === li ? -1 : li; showLayer(li); applyIsolate(); };
     list.appendChild(item);
   });
-  showIntro();
-  applyExplode(); applyView();
+  const n = vendor.levels.length;
+  badgeEl.style.setProperty('--k', vendor.k);
+  badgeEl.innerHTML = `<span class="lv">LEVEL ${levelIdx + 1} / ${n}</span><b>${scene.short}</b><span class="sc">${scene.scale}</span>`;
+  drawStepper(); showIntro(); applyExplode();
 }
-function badge(tag) { return tag === 'future' ? '<span class="badge f">願景</span>' : tag === 'mix' ? '<span class="badge f">現況→願景</span>' : '<span class="badge">已公布</span>'; }
 function applyIsolate() {
   layerEls.forEach((le, i) => { le.classList.toggle('dim', isolate >= 0 && i !== isolate); le.classList.toggle('hl', i === isolate); });
   [...list.children].forEach((li, i) => li.classList.toggle('on', i === isolate));
 }
-function applyExplode() {
-  const e = +explodeIn.value;
-  const n = scene.layers.length;
-  const gap = scene.gap;
-  layerEls.forEach((le, i) => { le.style.transform = `translateZ(${scene.layers[i]._z0 + i * gap * e}px)`; });
-  stage.dataset.h = Math.max(...scene.layers.map((L, i) => L._z0 + i * gap * e + layerHeight(L)));
-  applyView();
+function layerZ(i, e = +explodeIn.value) { return scene.layers[i]._z0 + i * scene.gap * e; }
+function applyExplode(force) {
+  layerEls.forEach((le, i) => { le.style.transform = `translateZ(${layerZ(i)}px)`; });
+  stage.dataset.h = Math.max(...scene.layers.map((L, i) => layerZ(i) + layerHeight(L)));
+  applyView(force);
 }
-function applyView() {
+function T(zoom = 1, f = null) {
   const vw = viewer.clientWidth, vh = viewer.clientHeight;
   const H = +stage.dataset.h || 0;
   const rad = rx * Math.PI / 180;
-  const projH = 600 * Math.cos(rad) + H * Math.sin(rad) + 140; // floor diagonal + stack height + margin
-  const s = Math.min(1.05, vw / 660, vh / projH);
-  stage.style.transform = `scale(${s}) rotateX(${rx}deg) rotateZ(${rz}deg) translateZ(${-H / 2}px)`;
+  const s = Math.min(1.05, vw / 660, vh / (600 * Math.cos(rad) + H * Math.sin(rad) + 140));
+  const t = f ? `translate3d(${230 - f.x}px,${230 - f.y}px,${-f.z}px)` : `translateZ(${-H / 2}px)`;
+  return `scale(${s * zoom}) rotateX(${rx}deg) rotateZ(${rz}deg) ${t}`;
+}
+function applyView(force) { if (busy && !force) return; stage.style.transform = T(); }
+function focusPoint() {
+  for (let li = 0; li < scene.layers.length; li++) {
+    const it = scene.layers[li].items.find(i => i.focus);
+    if (it) return { x: it.x + it.w / 2, y: it.y + it.d / 2, z: layerZ(li) + (it.z || 0) + it.h / 2 };
+  }
+  return null;
+}
+function animateExplode(from, to, dur) {
+  return new Promise(res => {
+    const t0 = performance.now();
+    const step = now => {
+      const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+      explodeIn.value = from + (to - from) * ease; applyExplode(true);
+      k < 1 ? requestAnimationFrame(step) : res();
+    };
+    requestAnimationFrame(step);
+  });
+}
+const EASE_IN = 'cubic-bezier(.55,0,.3,1)', EASE_OUT = 'cubic-bezier(.15,.7,.25,1)';
+async function go(to) {
+  const n = vendor.levels.length;
+  if (busy || to < 0 || to >= n || to === levelIdx) return;
+  busy = true; tooltip.style.opacity = 0; viewer.classList.add('busy');
+  const deeper = to > levelIdx, adjacent = Math.abs(to - levelIdx) === 1;
+  // 1) zoom out of current level (into its focus item when going one level deeper)
+  const f = deeper && adjacent ? focusPoint() : null;
+  if (f) { stage.querySelector('.box.focus')?.classList.add('zooming'); await sleep(350); }
+  stage.style.transition = `transform 1s ${EASE_IN}`; wrap.style.transition = 'opacity .8s ease-in .2s';
+  stage.style.transform = f ? T(4.5, f) : T(deeper ? 2.6 : 0.3);
+  wrap.style.opacity = 0;
+  await sleep(1000);
+  // 2) build next level and fly in
+  levelIdx = to;
+  explodeIn.value = deeper ? 0 : targetExplode;
+  stage.style.transition = 'none'; wrap.style.transition = 'none';
+  buildScene();
+  const g = !deeper && adjacent ? focusPoint() : null;
+  stage.style.transform = g ? T(4.5, g) : T(deeper ? 0.3 : 2.6);
+  void stage.offsetWidth;
+  stage.style.transition = `transform 1s ${EASE_OUT}`; wrap.style.transition = 'opacity .7s ease-out';
+  stage.style.transform = T(); wrap.style.opacity = 1;
+  await sleep(1000);
+  stage.style.transition = 'none';
+  // 3) peel the layers apart
+  if (deeper) await animateExplode(0, targetExplode, 1200);
+  busy = false; viewer.classList.remove('busy'); applyView();
 }
 function showIntro() {
-  info.innerHTML = `<h4>${scene.title}</h4><p>${scene.intro}</p><p style="color:var(--ink3);font-size:12.5px">提示：點右側圖層清單可單獨顯示該層；斜紋 = 願景。</p>`;
+  const nxt = vendor.levels[levelIdx + 1];
+  info.innerHTML = `<h4>${scene.title}</h4><p>${scene.intro}</p>${nxt ? `<button class="deeper">↓ 往下拆：${nxt.short}</button>` : '<p style="color:var(--ink3);font-size:12.5px">已經拆到最底層。按 ↑ 或上方步驟可以回到 POD。</p>'}`;
+  bindDeeper();
 }
 function showLayer(li, it) {
-  const L = scene.layers[li];
-  info.innerHTML = `${it ? `<h4>${it.label || it.tip.split('：')[0]}${it.future ? ' <span class="badge f">願景</span>' : ''}</h4><p>${it.tip}</p><hr style="border:0;border-top:1px solid var(--line)">` : ''}
-    <h4 style="font-size:${it ? 14 : 16}px">${L.n} ${badge(L.tag)}</h4><p>${L.desc}</p>${L.specs ? `<div class="specs">${L.specs.map(s => `<span>${s}</span>`).join('')}</div>` : ''}`;
+  const L = scene.layers[li], nxt = vendor.levels[levelIdx + 1];
+  info.innerHTML = `${it ? `<h4>${it.label || it.tip.split('：')[0]}${it.future ? ' <span class="badge f">願景</span>' : ''}</h4><p>${it.tip}</p>${it.focus && nxt ? `<button class="deeper">↓ 鑽進去：${nxt.short}</button>` : ''}<hr style="border:0;border-top:1px solid var(--line)">` : ''}
+    <h4 style="font-size:${it ? 14 : 16}px">${L.n} ${badge(L.tag)}</h4><p>${L.desc}</p>${L.specs && L.specs.length ? `<div class="specs">${L.specs.map(s => `<span>${s}</span>`).join('')}</div>` : ''}`;
+  bindDeeper();
 }
+function bindDeeper() { const b = info.querySelector('.deeper'); if (b) b.onclick = () => { playTok++; setPlay(false); go(levelIdx + 1); }; }
 
 /* interactions */
 let down = null;
-viewer.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, rx, rz, t: e.target, moved: false }; });
+viewer.addEventListener('pointerdown', e => { if (busy) return; down = { x: e.clientX, y: e.clientY, rx, rz, t: e.target, moved: false }; });
 window.addEventListener('pointermove', e => {
   if (down) {
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
@@ -652,12 +697,12 @@ window.addEventListener('pointermove', e => {
     if (down.moved) { rz = down.rz + dx * 0.4; rx = Math.max(0, Math.min(88, down.rx - dy * 0.3)); applyView(); }
     return;
   }
-  if (!viewer.contains(e.target)) { tooltip.style.opacity = 0; return; }
+  if (busy || !viewer.contains(e.target)) { tooltip.style.opacity = 0; return; }
   const b = e.target.closest && e.target.closest('.box');
   if (!b) { tooltip.style.opacity = 0; return; }
   const it = scene.layers[b.dataset.l].items[b.dataset.b];
   const r = viewer.getBoundingClientRect();
-  tooltip.innerHTML = `<b>${it.label || scene.layers[b.dataset.l].n}</b><br>${it.tip}`;
+  tooltip.innerHTML = `<b>${it.label || scene.layers[b.dataset.l].n}</b><br>${it.tip}${it.focus && levelIdx < vendor.levels.length - 1 ? '<br><i>點兩下鑽進去 ↓</i>' : ''}`;
   tooltip.style.opacity = 1;
   const x = Math.min(e.clientX - r.left + 14, r.width - 270);
   tooltip.style.left = x + 'px'; tooltip.style.top = (e.clientY - r.top + 14) + 'px';
@@ -674,7 +719,11 @@ window.addEventListener('pointerup', () => {
   showLayer(li, scene.layers[li].items[b.dataset.b]);
   [...list.children].forEach((x, i) => x.classList.toggle('on', i === li));
 });
-explodeIn.addEventListener('input', applyExplode);
+viewer.addEventListener('dblclick', e => {
+  const b = e.target.closest && e.target.closest('.box.focus');
+  if (b) { playTok++; setPlay(false); go(levelIdx + 1); }
+});
+explodeIn.addEventListener('input', () => { targetExplode = +explodeIn.value; applyExplode(); });
 document.querySelectorAll('.btns [data-view]').forEach(btn => btn.addEventListener('click', () => {
   const v = btn.dataset.view;
   if (v === 'iso') { rx = 58; rz = -38; } else if (v === 'top') { rx = 0; rz = 0; } else { rx = 82; rz = -20; }
@@ -682,29 +731,43 @@ document.querySelectorAll('.btns [data-view]').forEach(btn => btn.addEventListen
 }));
 const spinBtn = $('#spinBtn');
 spinBtn.onclick = () => { spin = !spin; spinBtn.classList.toggle('on', spin); if (spin) loop(); };
-function loop() { if (!spin) return; if (!down) { rz += 0.25; applyView(); } requestAnimationFrame(loop); }
-window.addEventListener('resize', applyView);
+function loop() { if (!spin) return; if (!down && !busy) { rz += 0.25; applyView(); } requestAnimationFrame(loop); }
+window.addEventListener('resize', () => applyView());
+$('#upBtn').onclick = () => { playTok++; setPlay(false); go(levelIdx - 1); };
+$('#downBtn').onclick = () => { playTok++; setPlay(false); go(levelIdx + 1); };
 
-/* tabs */
-const vt = $('#vendorTabs'), mt = $('#modeTabs');
-function drawModes() {
-  mt.innerHTML = '';
-  vendor.scenes.forEach(([name], i) => {
-    const b = el('button', i === sceneIdx ? 'on' : '', name);
-    b.onclick = () => { sceneIdx = i; drawModes(); buildScene(); };
-    mt.appendChild(b);
-  });
+/* auto play: POD → … → package */
+const playBtn = $('#playBtn');
+function setPlay(on) { playBtn.classList.toggle('on', on); playBtn.textContent = on ? '■ 停止' : '▶ 從 POD 自動拆解'; }
+async function autoplay() {
+  const tok = ++playTok; setPlay(true);
+  if (levelIdx !== 0) { await go(0); await sleep(300); }
+  else { explodeIn.value = 0; applyExplode(); await sleep(400); await animateExplode(0, targetExplode, 1200); }
+  for (let i = 1; i < vendor.levels.length; i++) {
+    await sleep(2600); if (tok !== playTok) return;
+    await go(i); if (tok !== playTok) return;
+  }
+  setPlay(false);
 }
+playBtn.onclick = () => { if (playBtn.classList.contains('on')) { playTok++; setPlay(false); } else autoplay(); };
+
+/* vendor tabs */
+const vt = $('#vendorTabs');
 function drawVendorInfo() {
   $('#roadmap').innerHTML = `<h4>${vendor.n} 路線圖</h4><ul class="tl" style="--k:${vendor.k}">${vendor.road.map(r => `<li class="${r[3] ? 'f' : ''}"><span class="y">${r[0]}</span><span><b>${r[1]}</b>${r[2]}</span></li>`).join('')}</ul>`;
   $('#strategy').innerHTML = `<h4>${vendor.n} 的終極願景</h4><ul>${vendor.strat.map(s => `<li>${s}</li>`).join('')}</ul>`;
 }
 VENDORS.forEach(v => {
   const b = el('button', v === vendor ? 'on' : '', v.n); b.style.setProperty('--k', v.k);
-  b.onclick = () => { vendor = v; sceneIdx = 0; [...vt.children].forEach(x => x.classList.toggle('on', x === b)); drawModes(); drawVendorInfo(); buildScene(); };
+  b.onclick = () => {
+    if (busy) return;
+    playTok++; setPlay(false);
+    vendor = v; levelIdx = 0; [...vt.children].forEach(x => x.classList.toggle('on', x === b));
+    drawVendorInfo(); explodeIn.value = targetExplode; buildScene();
+  };
   vt.appendChild(b);
 });
-drawModes(); drawVendorInfo(); buildScene();
+drawVendorInfo(); buildScene();
 
 /* =========================================================
  * 4. AGENT ERA

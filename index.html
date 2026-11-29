@@ -116,22 +116,28 @@
     <span class="sec-num">03</span>
     <div>
       <h2>三家的終極願景：3D 一層一層拆解</h2>
-      <p>拖曳旋轉、滑桿拆開，點任何方塊看說明。斜紋方塊 = <b>願景 / 路線圖 / 研發中</b>，實心 = 已量產或已公布規格。</p>
+      <p>每家一個視圖：從<b>最大的 POD</b> 開始，像鏡頭一路往下鑽——POD → 機櫃 → 托盤 → 封裝 → 晶粒堆疊。按「▶ 從 POD 自動拆解」看完整過程，或點<b>閃爍的方塊</b>自己往下拆。可拖曳旋轉、滑桿控制拆開程度。斜紋方塊 = <b>願景 / 路線圖</b>，實心 = 已量產或已公布規格。</p>
     </div>
   </div>
 
   <div class="vendor-tabs" id="vendorTabs" role="tablist"></div>
-  <div class="mode-tabs" id="modeTabs" role="tablist"></div>
+  <div class="stepper" id="modeTabs"></div>
 
   <div class="viewer-wrap">
     <div class="viewer" id="viewer">
-      <div class="stage" id="stage"></div>
+      <div class="scene-wrap" id="sceneWrap"><div class="stage" id="stage"></div></div>
+      <div class="lvl-badge" id="lvlBadge"></div>
       <div class="tooltip" id="tooltip"></div>
-      <div class="viewer-hint">拖曳旋轉 · 點方塊看說明</div>
+      <div class="viewer-hint">拖曳旋轉 · 點閃爍方塊往下拆</div>
     </div>
     <aside class="side">
       <div class="controls">
         <label>拆解程度 <input type="range" id="explode" min="0" max="1" step="0.01" value="0.7"></label>
+        <div class="btns nav">
+          <button id="playBtn" class="play">▶ 從 POD 自動拆解</button>
+          <button id="upBtn">↑ 上一層</button>
+          <button id="downBtn">↓ 下一層</button>
+        </div>
         <div class="btns">
           <button data-view="iso">等角</button>
           <button data-view="top">俯視</button>
@@ -189,7 +195,7 @@
 
   <h3 class="sub">除了 CPU，終極願景還需要什麼</h3>
   <div class="needs" id="needsGrid"></div>
-  <p class="note">想看各家的 CPU / 記憶體怎麼擺？回到 <a href="#vision">③ 三家願景 3D</a>，切到「Agent 層」分頁。</p>
+  <p class="note">想看各家的 CPU / 記憶體怎麼擺？回到 <a href="#vision">③ 三家願景 3D</a>：CPU 機櫃在 POD 層，CPU 晶片在托盤層。</p>
 </section>
 
 <!-- ============ 5. GLOSSARY ============ -->
