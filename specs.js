@@ -187,15 +187,30 @@
     yt.textContent = METRICS[ky].label + '（對數）→';
     const card = svg.parentElement, tip = $('#tip');
     const r = (c) => 4 + Math.sqrt(Math.max(Math.log10((c.memGB || 0.1) * 10), 0.3)) * 3.2;
+    /* greedy label placement: picked chips first, then the rest; skip a label that would overlap one already placed */
+    const placed = [], labelOK = {};
+    const order = [...pts].sort((a, b) => (S.picked.includes(b.id) - S.picked.includes(a.id)) || ((b.memGB || 0) - (a.memGB || 0)));
+    order.forEach((c) => {
+      const name = c.name.replace(/\s*\(.*\)/, '');
+      const w = [...name].reduce((s, ch) => s + (ch.charCodeAt(0) > 255 ? 10.5 : 6.2), 0), h = 12;
+      const cx = sx(c[kx]), cy = sy(c[ky]), rr = r(c);
+      for (const left of [cx > W - 120, cx <= W - 120]) {
+        const x = left ? cx - rr - 3 - w : cx + rr + 3, box = { x, y: cy - h / 2, w, h };
+        if (x < m.l || x + w > W) continue;
+        if (!placed.some((p) => box.x < p.x + p.w && p.x < box.x + box.w && box.y < p.y + p.h && p.y < box.y + box.h)) {
+          placed.push(box); labelOK[c.id] = { left, name }; break;
+        }
+      }
+    });
     pts.sort((a, b) => (b.memGB || 0) - (a.memGB || 0)).forEach((c) => {
       const cx = sx(c[kx]), cy = sy(c[ky]);
       const p = el('circle', { cx, cy, r: r(c), class: `pt ${c.conf}${S.picked.includes(c.id) ? ' picked' : ''}`, style: `fill:${vcol(c.vendor)}` }, svg);
       p.addEventListener('mousemove', (e) => showTip(tip, card, e, tipHtml(c) + '<br><i>點擊加入對照表</i>'));
       p.addEventListener('mouseleave', () => (tip.style.opacity = 0));
       p.addEventListener('click', () => { S.picked.includes(c.id) ? (S.picked = S.picked.filter((x) => x !== c.id)) : addPick(c.id); render(); });
-      if ($('#axLabels').checked) {
-        const left = cx > W - 120;
-        el('text', { x: cx + (left ? -r(c) - 3 : r(c) + 3), y: cy + 3.5, class: 'name', 'text-anchor': left ? 'end' : 'start' }, svg).textContent = c.name.replace(/\s*\(.*\)/, '');
+      const L = labelOK[c.id];
+      if ($('#axLabels').checked && L) {
+        el('text', { x: cx + (L.left ? -r(c) - 3 : r(c) + 3), y: cy + 3.5, class: 'name', 'text-anchor': L.left ? 'end' : 'start' }, svg).textContent = L.name;
       }
     });
     $('#vLegend').innerHTML = vendors.filter((v) => pts.some((c) => c.vendor === v)).map((v) => `<span><i style="background:${vcol(v)}"></i>${v}</span>`).join('') + '<span>· 虛線外框 = L 級推測</span>';
