@@ -49,7 +49,7 @@
   const vendors = [...new Set(DATA.map((c) => c.vendor))];
   const types = [...new Set(DATA.map((c) => c.type))];
   const S = {
-    v: new Set(vendors), t: new Set(types), y0: 2020, y1: 2026, noCPU: false, noL: false,
+    v: new Set(vendors), t: new Set(types), y0: 2020, y1: 2027, noCPU: false, noL: false,
     picked: ['trn3sr', 'groq3', 'wse3t'], sortKey: 'year', sortDir: -1, q: '',
   };
   const visible = () => DATA.filter((c) => S.v.has(c.vendor) && S.t.has(c.type) && c.year >= S.y0 && c.year <= S.y1
@@ -125,9 +125,9 @@
       const vals = cs.map((c) => c[k]);
       const nums = vals.filter((v) => typeof v === 'number');
       const best = hi === 1 && nums.length > 1 ? Math.max(...nums) : null;
-      h += `<tr><th>${label}</th>` + vals.map((v) => {
+      h += `<tr><th>${label}</th>` + vals.map((v, i) => {
         if (v == null || v === '') return '<td class="na">—</td>';
-        if (k === 'conf') return `<td class="conf"><i class="dot c-${v}"></i>${v}</td>`;
+        if (k === 'conf') return `<td class="conf"><i class="dot c-${v}"></i>${v}${cs[i].verified ? ' · ✓ 查證 ' + cs[i].verified : ''}</td>`;
         return `<td${best != null && v === best ? ' class="best"' : ''}>${f(v)}</td>`;
       }).join('') + '</tr>';
     });
@@ -231,10 +231,10 @@
     const all = rows.map((c) => c[k]);
     if (!all.length) return;
     const y0 = Math.min(...all) / 1.5, y1 = Math.max(...all) * 1.5;
-    const sx = (y) => m.l + (y - 2020) / 6 * (W - m.l - m.r);
+    const sx = (y) => m.l + (y - 2020) / 7 * (W - m.l - m.r);
     const sy = (v) => H - m.b - (Math.log10(v) - Math.log10(y0)) / (Math.log10(y1) - Math.log10(y0)) * (H - m.t - m.b);
     const g = el('g', { class: 'grid' }, svg), ax = el('g', { class: 'axis' }, svg);
-    for (let y = 2020; y <= 2026; y++) { el('line', { x1: sx(y), x2: sx(y), y1: m.t, y2: H - m.b }, g); el('text', { x: sx(y), y: H - m.b + 18, 'text-anchor': 'middle' }, ax).textContent = y; }
+    for (let y = 2020; y <= 2027; y++) { el('line', { x1: sx(y), x2: sx(y), y1: m.t, y2: H - m.b }, g); el('text', { x: sx(y), y: H - m.b + 18, 'text-anchor': 'middle' }, ax).textContent = y; }
     logTicks(y0, y1).filter((t) => t >= y0 && t <= y1).forEach((t) => { el('line', { x1: m.l, x2: W - m.r, y1: sy(t), y2: sy(t) }, g); el('text', { x: m.l - 6, y: sy(t) + 4, 'text-anchor': 'end' }, ax).textContent = METRICS[k].f(t); });
     const card = svg.parentElement, tip = $('#tip2');
     Object.entries(series).forEach(([v, s]) => {
@@ -276,7 +276,7 @@
         if (k2 === 'pick') return `<td><input type="checkbox" data-pick="${c.id}"${S.picked.includes(c.id) ? ' checked' : ''} aria-label="加入對照 ${c.name}"></td>`;
         const v = c[k2];
         if (k2 === 'name') return `<td class="t"><span class="vdot" style="background:${vcol(c.vendor)}"></span><b>${v}</b></td>`;
-        if (k2 === 'conf') return `<td><i class="dot c-${v}"></i>${v}</td>`;
+        if (k2 === 'conf') return `<td><i class="dot c-${v}"></i>${v}${c.verified ? ' ✓' : ''}</td>`;
         return `<td class="${cls || ''}">${v == null || v === '' ? '<span style="color:var(--ink3)">—</span>' : f(v)}</td>`;
       }).join('') + '</tr>').join('') + '</tbody>';
     t.querySelectorAll('th[data-k]').forEach((th) => th.addEventListener('click', () => {

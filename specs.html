@@ -26,9 +26,9 @@
 
 <main>
   <section class="sp-hero">
-    <p class="eyebrow">SPEC SHEET · 2020 → 2026</p>
+    <p class="eyebrow">SPEC SHEET · 2020 → 2027</p>
     <h1>AI 晶片規格比較</h1>
-    <p class="lead">收錄 <b id="countAll">–</b> 顆 2020 年以後的資料中心 AI 晶片：GPU、TPU、自研 ASIC、純 SRAM 加速器、晶圓級晶片與 AI 主機 CPU。算力一律用 <b>dense</b>（非稀疏）數字，方便橫向比較。</p>
+    <p class="lead">收錄 <b id="countAll">–</b> 顆 2020 年以後（含已發表、2027 年上市）的資料中心 AI 晶片：GPU、TPU、自研 ASIC、純 SRAM 加速器、晶圓級晶片與 AI 主機 CPU。算力一律用 <b>dense</b>（非稀疏）數字，方便橫向比較。</p>
     <div class="legend-conf">
       <span><i class="dot c-H"></i>H 廠商公開規格</span>
       <span><i class="dot c-M"></i>M 報導 / 部分推估</span>
@@ -40,7 +40,7 @@
     <div class="f-row"><span class="f-label">廠商</span><div id="fVendor" class="chips"></div></div>
     <div class="f-row"><span class="f-label">類型</span><div id="fType" class="chips"></div></div>
     <div class="f-row"><span class="f-label">年份</span>
-      <div class="yr"><input type="range" id="fY0" min="2020" max="2026" value="2020"><input type="range" id="fY1" min="2020" max="2026" value="2026"><output id="fYOut">2020 – 2026</output></div>
+      <div class="yr"><input type="range" id="fY0" min="2020" max="2027" value="2020"><input type="range" id="fY1" min="2020" max="2027" value="2027"><output id="fYOut">2020 – 2027</output></div>
       <label class="tgl"><input type="checkbox" id="fNoCPU"> 隱藏 CPU</label>
       <label class="tgl"><input type="checkbox" id="fNoL"> 隱藏 L 級推測</label>
     </div>
@@ -56,7 +56,8 @@
         <span class="f-label">快速組合</span>
         <button class="btn ghost" data-preset="trn3sr,groq3,wse3t">SRAM decode</button>
         <button class="btn ghost" data-preset="b300,mi355x,tpuv7,trn3,maia200">2025 旗艦</button>
-        <button class="btn ghost" data-preset="rubin,mi455x,tpuv7,950pr">2026 下一代</button>
+        <button class="btn ghost" data-preset="rubin,mi455x,maia200,mtia400,950dt">2026 新世代</button>
+        <button class="btn ghost" data-preset="trn4,tpu8t,tpu8i,mtia500">2027 預告</button>
         <button class="btn ghost" data-preset="a100,h100,b200,b300,rubin">NVIDIA 世代</button>
         <button class="btn ghost" data-preset="grace,vera,epyc9965,xeon6980p,graviton4">AI 主機 CPU</button>
       </div>
@@ -92,12 +93,12 @@
   </section>
 
   <footer class="foot">
-    <p>資料整理自 NVIDIA、AMD、Intel、Google、AWS、Microsoft、Meta、Cerebras、Groq、華為等公司公開規格與 Hot Chips、SemiAnalysis 等產業報導，截至 2026 年。不同廠商的「峰值算力」定義不一（dense / sparse、MX 格式、功耗設定），僅供概略比較。同一份資料也整理在 Notion。</p>
+    <p>資料整理自 NVIDIA、AMD、Intel、Google、AWS、Microsoft、Meta、Cerebras、Groq、華為等公司公開規格與 Hot Chips、SemiAnalysis 等產業報導，截至 2026 年 12 月；其中 19 顆 2025–2027 年的晶片已於 2026 年 12 月上網查證（對照表與全表中標示「✓ 查證」）。不同廠商的「峰值算力」定義不一（dense / sparse、MX 格式、功耗設定），僅供概略比較。同一份資料也整理在 Notion。</p>
     <p>本網站僅供教育用途，所有商標屬於各自公司。</p>
   </footer>
 </main>
 
-<script src="chips-data.js?v=1"></script>
-<script src="specs.js?v=2"></script>
+<script src="chips-data.js?v=2"></script>
+<script src="specs.js?v=3"></script>
 </body>
 </html>
